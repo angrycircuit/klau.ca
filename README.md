@@ -49,14 +49,17 @@ Every `.md` file inside `src/content/projects/` automatically appears on `/proje
 
 Edit site-wide branding, email, GitHub link, and research pillars in `src/data/site.ts`.
 
-## Deploying to GitHub Pages
+## Deploying to GitHub Pages (`klau.ca` + Cloudflare DNS)
 
-1. Create a new repository on GitHub (e.g., `klau.ca`).
-2. Add the remote and push the `main` branch:
+1. Push the `main` branch to GitHub:
    ```bash
-   git remote add origin https://github.com/<your-username>/<repo-name>.git
    git push -u origin main
    ```
-3. In GitHub, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-4. Push to `main` (or trigger the workflow manually from the **Actions** tab) to publish automatically.
-5. *(Optional Custom Domain)* Under **Settings → Pages → Custom domain**, enter `klau.ca`, configure DNS (`A`/`AAAA` or `CNAME` records at your registrar), and enable **Enforce HTTPS**.
+2. In GitHub (`angrycircuit/klau.ca`), open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
+3. In Cloudflare DNS for `klau.ca`, configure:
+   - `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - *(Optional IPv6)* `AAAA` records for `@` → `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
+   - `CNAME` record for `www` → `angrycircuit.github.io`
+   - Set Proxy status to **DNS only (grey cloud)** while GitHub verifies the domain and provisions the TLS certificate.
+4. In GitHub **Settings → Pages → Custom domain**, enter `klau.ca`, save, wait for the DNS check to pass, and enable **Enforce HTTPS**.
+5. *(Optional)* If you later enable Cloudflare proxy (**orange cloud**), set Cloudflare **SSL/TLS → Overview** to **Full (strict)** to prevent redirect loops.

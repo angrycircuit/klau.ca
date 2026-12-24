@@ -7,7 +7,7 @@ export const SITE = {
   domain: 'klau.ca',
   email: 'research@klau.ca',
   location: 'Canada',
-  githubUrl: 'https://github.com/klau-research',
+  githubUrl: 'https://github.com/angrycircuit',
 } as const;
 
 export const NAV_LINKS = [
