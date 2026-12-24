@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, PRINCIPLES, RESEARCH_PILLARS } from '../data/site';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title={`About — ${SITE.name}`}
+  description={`Mission, research methodology, and contact details for ${SITE.name}.`}
+>
+  <section class="page-hero grid-surface">
+    <div class="container">
+      <span class="eyebrow">About the Laboratory</span>
+      <h1 class="page-title">Independent inquiry built for long-horizon science and engineering.</h1>
+      <p class="page-lead">
+        {SITE.name} operates at the intersection of theoretical modeling, experimental hardware, and
+        open technical software—prioritizing depth, reproducibility, and measurable impact.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-grid">
+      <div class="prose">
+        <h2>Mission</h2>
+        <p>
+          Many valuable scientific tools and systems sit in the gap between academic proof-of-concept
+          papers and production-ready engineering. <strong>{SITE.name}</strong> exists to bridge that
+          gap: we explore foundational questions, build physical and computational prototypes to test
+          them rigorously, and share structured findings and reusable artifacts.
+        </p>
+
+        <h2>Research Domains</h2>
+        <ul>
+          {
+            RESEARCH_PILLARS.map((pillar) => (
+              <li>
+                <strong>{pillar.title}:</strong> {pillar.summary}
+              </li>
+            ))
+          }
+        </ul>
+
+        <h2>Collaboration &amp; Inquiries</h2>
+        <p>
+          Whether you are investigating a related scientific challenge, evaluating experimental
+          hardware, or exploring joint R&amp;D, we welcome direct technical correspondence at{' '}
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+      </div>
+
+      <aside class="about-sidebar">
+        <div class="info-box">
+          <h3 class="mono">Operating Principles</h3>
+          <ul>
+            {
+              PRINCIPLES.map((item) => (
+                <li>
+                  <strong>{item.title}</strong>
+                  <p>{item.body}</p>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="btn btn-primary" href={withBase('/projects/')}>
+            Explore Research Projects &rarr;
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-block: 4.25rem 3.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 3.6vw, 2.9rem);
+    max-width: 24ch;
+    margin-top: 0.75rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .page-lead {
+    max-width: 64ch;
+    font-size: 1.08rem;
+    color: var(--text-secondary);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .info-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+  }
+
+  .info-box h3 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+
+  .info-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .info-box li strong {
+    display: block;
+    font-family: var(--font-display);
+    margin-bottom: 0.25rem;
+  }
+
+  .info-box li p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 860px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

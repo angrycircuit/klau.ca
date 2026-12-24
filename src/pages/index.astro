@@ -1,0 +1,511 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE, RESEARCH_PILLARS, PRINCIPLES } from '../data/site';
+import { withBase } from '../utils/url';
+
+const allProjects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featuredProjects = allProjects.filter((p) => p.data.featured);
+---
+
+<BaseLayout title={`${SITE.name} — Science & Technology Research`}>
+  <!-- Hero -->
+  <section class="hero grid-surface">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-badge mono">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Independent Science &amp; Technology Research
+        </span>
+        <h1 class="hero-title">
+          Advancing foundational science through <span>precision engineering</span>.
+        </h1>
+        <p class="hero-lead">
+          {SITE.name} is an independent research laboratory exploring the frontier of computational
+          science, precision instrumentation, autonomous hardware, and open scientific software.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={withBase('/projects/')}>
+            Explore Research Projects
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="btn btn-outline" href={withBase('/about/')}>About the Lab</a>
+        </div>
+
+        <dl class="hero-stats">
+          <div>
+            <dt class="mono">Focus Areas</dt>
+            <dd>04 Disciplines</dd>
+          </div>
+          <div>
+            <dt class="mono">Active Showcase</dt>
+            <dd>{String(allProjects.length).padStart(2, '0')} Programs</dd>
+          </div>
+          <div>
+            <dt class="mono">Ethos</dt>
+            <dd>First Principles</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="schematic-card">
+          <div class="schematic-header mono">
+            <span>LAB // TELEMETRY &amp; MODELING</span>
+            <span class="schematic-live">ONLINE</span>
+          </div>
+          <svg class="schematic-svg" viewBox="0 0 420 290" fill="none">
+            <defs>
+              <linearGradient id="waveGrad" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.2" />
+                <stop offset="50%" stop-color="#38BDF8" stop-opacity="1" />
+                <stop offset="100%" stop-color="#818CF8" stop-opacity="0.7" />
+              </linearGradient>
+              <linearGradient id="areaGrad" x1="0" y1="80" x2="0" y2="230" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Coordinate axes & grid -->
+            <g stroke="#1E293B" stroke-width="1">
+              <line x1="32" y1="40" x2="396" y2="40" />
+              <line x1="32" y1="90" x2="396" y2="90" />
+              <line x1="32" y1="140" x2="396" y2="140" />
+              <line x1="32" y1="190" x2="396" y2="190" />
+              <line x1="32" y1="240" x2="396" y2="240" />
+              <line x1="92" y1="30" x2="92" y2="250" />
+              <line x1="172" y1="30" x2="172" y2="250" />
+              <line x1="252" y1="30" x2="252" y2="250" />
+              <line x1="332" y1="30" x2="332" y2="250" />
+            </g>
+
+            <!-- Area fill under curve -->
+            <path
+              d="M32 195 C80 185, 105 95, 150 112 C195 128, 218 68, 265 92 C312 116, 340 162, 396 118 L396 240 L32 240 Z"
+              fill="url(#areaGrad)"
+            />
+
+            <!-- Primary waveform -->
+            <path
+              d="M32 195 C80 185, 105 95, 150 112 C195 128, 218 68, 265 92 C312 116, 340 162, 396 118"
+              stroke="url(#waveGrad)"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+
+            <!-- Secondary reference trace -->
+            <path
+              d="M32 212 C95 202, 130 158, 190 166 C248 174, 285 135, 340 144 C368 148, 382 142, 396 138"
+              stroke="#64748B"
+              stroke-width="1.4"
+              stroke-dasharray="4 4"
+            />
+
+            <!-- Measurement nodes -->
+            <g>
+              <circle cx="150" cy="112" r="5" fill="#0B1220" stroke="#38BDF8" stroke-width="2.5" />
+              <circle cx="265" cy="92" r="5" fill="#0B1220" stroke="#38BDF8" stroke-width="2.5" />
+              <circle cx="396" cy="118" r="5" fill="#38BDF8" />
+            </g>
+
+            <!-- Callout labels -->
+            <g fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">
+              <text x="34" y="268">t = 0.00 ms</text>
+              <text x="172" y="268">RESIDUAL &lt; 1e-9</text>
+              <text x="336" y="268">f_s = 250 kHz</text>
+            </g>
+          </svg>
+          <div class="schematic-footer mono">
+            <span>KLAU RESEARCH INC.</span>
+            <span>COMPUTATION &middot; HARDWARE &middot; PHYSICS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Pillars -->
+  <section id="research" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Research Agenda</span>
+          <h2 class="section-title">Core areas of inquiry</h2>
+          <p class="section-lead">
+            Our work bridges theoretical modeling and real-world physical systems—building tools,
+            instruments, and algorithms that stand up to experimental scrutiny.
+          </p>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        {
+          RESEARCH_PILLARS.map((pillar) => (
+            <article class="pillar-card">
+              <span class="pillar-code mono">{pillar.code}</span>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.summary}</p>
+              <div class="pillar-tags">
+                {pillar.tags.map((tag) => (
+                  <span class="mono">{tag}</span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section class="section projects-band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Project Showcase</span>
+          <h2 class="section-title">Selected research programs</h2>
+          <p class="section-lead">
+            Explore active prototypes, experimental benchmarks, and open-source infrastructure from
+            across the laboratory.
+          </p>
+        </div>
+        <a class="btn btn-outline" href={withBase('/projects/')}>
+          View All Projects ({allProjects.length}) <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="projects-grid">
+        {featuredProjects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Principles Band -->
+  <section class="section principles-band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow eyebrow-inverse">Methodology</span>
+          <h2 class="section-title title-inverse">How we conduct research</h2>
+        </div>
+      </div>
+
+      <div class="principles-grid">
+        {
+          PRINCIPLES.map((item, idx) => (
+            <div class="principle-card">
+              <span class="principle-num mono">0{idx + 1}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Collaboration CTA -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="cta-panel">
+        <div>
+          <span class="eyebrow">Collaborate</span>
+          <h2 class="section-title">Interested in partnering on a research problem?</h2>
+          <p class="section-lead">
+            We welcome technical dialogue with academic labs, deep-tech engineering teams, and
+            independent researchers exploring hard scientific problems.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-accent" href={`mailto:${SITE.email}`}>
+            Email {SITE.email}
+          </a>
+          <a class="btn btn-outline" href={withBase('/projects/')}>Browse Project Archive</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: 5rem 4.75rem;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--bg);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    align-items: center;
+    gap: 3.5rem;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    border: 1px solid rgba(3, 105, 161, 0.2);
+    padding: 0.34rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 1.4rem;
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .hero-title {
+    font-size: clamp(2.35rem, 4.4vw, 3.6rem);
+    line-height: 1.08;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero-title span {
+    color: var(--accent);
+  }
+
+  .hero-lead {
+    font-size: 1.12rem;
+    color: var(--text-secondary);
+    max-width: 54ch;
+    margin-bottom: 2rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding-top: 1.65rem;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  .hero-stats dt {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .hero-stats dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .schematic-card {
+    background: var(--bg-ink);
+    border: 1px solid #1e293b;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 24px 55px -20px rgba(11, 18, 32, 0.45);
+  }
+
+  .schematic-header,
+  .schematic-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 1.2rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+  }
+
+  .schematic-header {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+
+  .schematic-footer {
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    background: rgba(15, 23, 42, 0.65);
+  }
+
+  .schematic-live {
+    color: #4ade80;
+    font-weight: 600;
+  }
+
+  .schematic-svg {
+    width: 100%;
+    height: auto;
+    padding: 0.5rem 0.4rem;
+  }
+
+  /* Research Pillars */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  .pillar-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .pillar-code {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .pillar-card h3 {
+    font-size: 1.28rem;
+  }
+
+  .pillar-card p {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+  }
+
+  .pillar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  .pillar-tags span {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    background: var(--bg-subtle);
+    padding: 0.22rem 0.55rem;
+    border-radius: 4px;
+  }
+
+  /* Featured Projects */
+  .projects-band {
+    background: var(--bg-subtle);
+    border-block: 1px solid var(--border);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  /* Principles */
+  .principles-band {
+    background: var(--bg-ink);
+    color: var(--text-inverse);
+  }
+
+  .eyebrow-inverse {
+    color: var(--accent-bright);
+  }
+
+  .eyebrow-inverse::before {
+    background: var(--accent-bright);
+  }
+
+  .title-inverse {
+    color: var(--text-inverse);
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .principle-card {
+    background: var(--bg-ink-elevated);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+  }
+
+  .principle-num {
+    display: inline-block;
+    font-size: 0.82rem;
+    color: var(--accent-bright);
+    margin-bottom: 0.9rem;
+  }
+
+  .principle-card h3 {
+    color: var(--text-inverse);
+    font-size: 1.2rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .principle-card p {
+    color: var(--text-inverse-muted);
+    font-size: 0.95rem;
+  }
+
+  /* Contact CTA */
+  .cta-panel {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .projects-grid,
+    .principles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .pillars-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-stats {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .cta-panel {
+      padding: 2rem 1.5rem;
+    }
+  }
+</style>

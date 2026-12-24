@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout title={`404 — Page Not Found | ${SITE.name}`}>
+  <section class="not-found grid-surface">
+    <div class="container inner">
+      <span class="eyebrow">Error 404</span>
+      <h1>Page not found</h1>
+      <p>
+        The requested document or project dossier could not be located. Return to the main
+        laboratory page or browse the project archive.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href={withBase('/')}>Return Home</a>
+        <a class="btn btn-outline" href={withBase('/projects/')}>Browse Projects</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: 7rem;
+  }
+
+  .inner {
+    max-width: 560px;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    margin: 0.9rem 0 1rem;
+  }
+
+  p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+</style>

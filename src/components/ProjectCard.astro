@@ -1,0 +1,160 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../utils/url';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { code, title, subtitle, summary, category, status, year, tags } = project.data;
+
+const statusClass =
+  status === 'Active'
+    ? 'status-active'
+    : status === 'Prototype'
+      ? 'status-prototype'
+      : status === 'Published'
+        ? 'status-published'
+        : 'status-archived';
+---
+
+<article class="project-card" data-category={category} data-status={status}>
+  <a class="card-link" href={withBase(`/projects/${project.id}/`)}>
+    <div class="card-meta">
+      <span class="project-code mono">{code}</span>
+      <span class="meta-dot">&middot;</span>
+      <span class="project-year mono">{year}</span>
+      <span class:list={['status-badge', statusClass]}>{status}</span>
+    </div>
+
+    <div class="card-body">
+      <p class="project-category mono">{category}</p>
+      <h3 class="project-title">{title}</h3>
+      <p class="project-subtitle">{subtitle}</p>
+      <p class="project-summary">{summary}</p>
+    </div>
+
+    <div class="card-footer">
+      <div class="tag-list">
+        {tags.slice(0, 3).map((tag) => <span class="tag mono">{tag}</span>)}
+      </div>
+      <span class="read-more">
+        View dossier <span aria-hidden="true">&rarr;</span>
+      </span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .project-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    display: flex;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .card-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.6rem;
+    gap: 1.25rem;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+  }
+
+  .project-code {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--bg-subtle);
+    padding: 0.18rem 0.5rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  .meta-dot {
+    color: var(--text-muted);
+  }
+
+  .project-year {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-right: auto;
+  }
+
+  .project-category {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+  }
+
+  .project-title {
+    font-size: 1.32rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .project-subtitle {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+  }
+
+  .project-summary {
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    line-height: 1.62;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    background: var(--bg-subtle);
+    padding: 0.18rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .read-more {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .project-card:hover .read-more {
+    color: var(--accent-strong);
+  }
+</style>
