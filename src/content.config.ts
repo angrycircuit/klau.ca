@@ -3,23 +3,35 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  loader: glob({ pattern: '**/index.md', base: './src/content/projects' }),
   schema: z.object({
     code: z.string(),
     title: z.string(),
     subtitle: z.string(),
     summary: z.string(),
     category: z.enum([
-      'Computational Science',
-      'Hardware & Instrumentation',
-      'Applied Physics',
-      'Open Scientific Software',
+      'Clinical & Biomedical Research',
+      'RF Sensing & Instrumentation',
+      'Precision Mechatronics & Actuators',
+      'Open Scientific Infrastructure',
     ]),
-    status: z.enum(['Active', 'Prototype', 'Published', 'Archived']),
-    year: z.string(),
+    status: z.enum(['Published', 'Active', 'Prototype', 'Grant-Seeking']),
     featured: z.boolean().default(false),
     order: z.number().default(99),
-    lead: z.string().default('KLau Research Group'),
+    authors: z.array(z.string()).default([]),
+    venue: z.string().optional(),
+    affiliations: z.string().optional(),
+    funding: z.string().optional(),
+    doi: z.string().optional(),
+    trialId: z.string().optional(),
+    pdfs: z
+      .array(
+        z.object({
+          label: z.string(),
+          file: z.string(),
+        }),
+      )
+      .default([]),
     tags: z.array(z.string()).default([]),
     metrics: z
       .array(

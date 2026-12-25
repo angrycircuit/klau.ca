@@ -1,20 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, PRINCIPLES, RESEARCH_PILLARS } from '../data/site';
+import { SITE, GOVERNANCE_COMMITMENTS, RESEARCH_PILLARS } from '../data/site';
 import { withBase } from '../utils/url';
 ---
 
 <BaseLayout
-  title={`About — ${SITE.name}`}
-  description={`Mission, research methodology, and contact details for ${SITE.name}.`}
+  title={`About & Governance — ${SITE.name}`}
+  description={`Public-interest mission, Ontario not-for-profit governance, and research scope of ${SITE.name}.`}
 >
   <section class="page-hero grid-surface">
     <div class="container">
-      <span class="eyebrow">About the Laboratory</span>
-      <h1 class="page-title">Independent inquiry built for long-horizon science and engineering.</h1>
+      <span class="eyebrow">About {SITE.name}</span>
+      <h1 class="page-title">An Ontario not-for-profit advancing public-interest science and engineering.</h1>
       <p class="page-lead">
-        {SITE.name} operates at the intersection of theoretical modeling, experimental hardware, and
-        open technical software—prioritizing depth, reproducibility, and measurable impact.
+        {SITE.name} is incorporated as an <strong>{SITE.legalStatus}</strong> in {SITE.location},
+        dedicated to rigorous, peer-reviewed research across clinical health sciences, RF
+        instrumentation, and precision mechatronics.
       </p>
     </div>
   </section>
@@ -22,12 +23,13 @@ import { withBase } from '../utils/url';
   <section class="section">
     <div class="container about-grid">
       <div class="prose">
-        <h2>Mission</h2>
+        <h2>Public-Interest Mandate</h2>
         <p>
-          Many valuable scientific tools and systems sit in the gap between academic proof-of-concept
-          papers and production-ready engineering. <strong>{SITE.name}</strong> exists to bridge that
-          gap: we explore foundational questions, build physical and computational prototypes to test
-          them rigorously, and share structured findings and reusable artifacts.
+          As a non-share-capital Ontario not-for-profit corporation, <strong>{SITE.name}</strong>
+          exists to conduct and support scientific inquiry that creates durable public value rather
+          than proprietary short-term returns. We focus on under-resourced, high-rigor challenges
+          where translational engineering and clinical science intersect—from rare paediatric disease
+          interventions to accessible scientific sensing and precision actuation hardware.
         </p>
 
         <h2>Research Domains</h2>
@@ -41,20 +43,25 @@ import { withBase } from '../utils/url';
           }
         </ul>
 
-        <h2>Collaboration &amp; Inquiries</h2>
+        <h2>Collaboration with Institutions &amp; Granting Bodies</h2>
         <p>
-          Whether you are investigating a related scientific challenge, evaluating experimental
-          hardware, or exploring joint R&amp;D, we welcome direct technical correspondence at{' '}
-          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+          Scientific progress depends on cross-institutional teamwork. We collaborate with
+          university faculty, hospital research institutes, clinical teams, and public or
+          philanthropic grant sponsors to design experiments, validate prototypes, train emerging
+          researchers, and publish open-access findings.
+        </p>
+        <p>
+          For grant partnerships, institutional co-applications, or research inquiries, please
+          contact us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
         </p>
       </div>
 
       <aside class="about-sidebar">
         <div class="info-box">
-          <h3 class="mono">Operating Principles</h3>
+          <h3 class="mono">Governance &amp; Stewardship</h3>
           <ul>
             {
-              PRINCIPLES.map((item) => (
+              GOVERNANCE_COMMITMENTS.map((item) => (
                 <li>
                   <strong>{item.title}</strong>
                   <p>{item.body}</p>
@@ -62,9 +69,14 @@ import { withBase } from '../utils/url';
               ))
             }
           </ul>
-          <a class="btn btn-primary" href={withBase('/projects/')}>
-            Explore Research Projects &rarr;
-          </a>
+          <div class="sidebar-actions">
+            <a class="btn btn-primary" href={withBase('/funding/')}>
+              Funding &amp; Grant Alignment &rarr;
+            </a>
+            <a class="btn btn-outline" href={withBase('/projects/')}>
+              View Publications
+            </a>
+          </div>
         </div>
       </aside>
     </div>
@@ -85,7 +97,7 @@ import { withBase } from '../utils/url';
   }
 
   .page-lead {
-    max-width: 64ch;
+    max-width: 66ch;
     font-size: 1.08rem;
     color: var(--text-secondary);
   }
@@ -130,6 +142,12 @@ import { withBase } from '../utils/url';
   .info-box li p {
     font-size: 0.9rem;
     color: var(--text-secondary);
+  }
+
+  .sidebar-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
   }
 
   @media (max-width: 860px) {

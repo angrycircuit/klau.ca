@@ -12,16 +12,17 @@ const categories = Array.from(new Set(projects.map((p) => p.data.category)));
 ---
 
 <BaseLayout
-  title={`Research Projects — ${SITE.name}`}
-  description={`Explore science and technology research projects, prototypes, and open engineering initiatives at ${SITE.name}.`}
+  title={`Projects & Publications — ${SITE.name}`}
+  description={`Peer-reviewed papers, clinical studies, RF instrumentation, and precision mechatronics projects from ${SITE.name}.`}
 >
   <section class="page-hero grid-surface">
     <div class="container">
-      <span class="eyebrow">Project Showcase</span>
-      <h1 class="page-title">Research Programs &amp; Prototypes</h1>
+      <span class="eyebrow">Projects &amp; Publications</span>
+      <h1 class="page-title">Peer-Reviewed Research Archive</h1>
       <p class="page-lead">
-        Each dossier documents the motivation, system design, experimental benchmarks, and open
-        artifacts behind our research initiatives.
+        Explore published clinical studies, instrumentation prototypes, and mechanical engineering
+        papers demonstrating the research capabilities and public-interest impact of {SITE.name}
+        and its collaborators.
       </p>
 
       <div class="filter-bar" role="toolbar" aria-label="Filter projects by research domain">
@@ -94,7 +95,7 @@ const categories = Array.from(new Set(projects.map((p) => p.data.category)));
   }
 
   .page-lead {
-    max-width: 64ch;
+    max-width: 66ch;
     font-size: 1.08rem;
     color: var(--text-secondary);
     margin-bottom: 2rem;

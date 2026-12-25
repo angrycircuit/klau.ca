@@ -17,16 +17,22 @@ Static science & technology research website built with [Astro](https://astro.bu
     ├── components/
     │   └── ProjectCard.astro     # Reusable project showcase card
     ├── content.config.ts         # Astro Content Collection schema for projects
-    ├── content/projects/*.md     # Individual research project dossiers
+    ├── content/projects/         # One folder per project (index.md + assets)
+    │   └── <project-slug>/
+    │       ├── index.md          # Project dossier & metadata
+    │       └── ...               # Co-located images, PDFs, datasets, diagrams
     ├── data/site.ts              # Lab name, contact email, research pillars
+    ├── integrations/
+    │   └── project-assets.mjs    # Serves & copies co-located project files
     ├── layouts/BaseLayout.astro  # Global header, footer, SEO metadata
     ├── pages/
-    │   ├── index.astro           # Landing page
-    │   ├── about.astro           # About KLau Research Inc.
+    │   ├── index.astro           # Landing page (Ontario NFP & grant overview)
+    │   ├── funding.astro         # Grant pathways, governance & partner readiness
+    │   ├── about.astro           # About KLau Research Inc. & NFP mandate
     │   ├── 404.astro             # Custom 404 page
     │   └── projects/
-    │       ├── index.astro       # Filterable projects showcase
-    │       └── [id].astro        # Dynamic page per project markdown file
+    │       ├── index.astro       # Filterable projects & publications archive
+    │       └── [id].astro        # Dynamic dossier page per project folder
     ├── styles/global.css         # Design system & prose styling
     └── utils/url.ts              # Base-path safe URL helper
 ```
@@ -112,11 +118,11 @@ cd klau.ca
 npm install
 ```
 
-*(If you have not configured your Git identity on this machine yet, set it once before committing:)*
+*(Optional: configure a Git author identity for this repository only, from inside the `klau.ca` directory:)*
 
 ```bash
-git config --global user.name "Your Name"
-git config --global user.email "you@klau.ca"
+git config --local user.name "Your Name"
+git config --local user.email "you@klau.ca"
 ```
 
 ---
@@ -151,26 +157,46 @@ Open the local URL printed in your terminal (default **`http://localhost:4321`**
 ## 4. Adding or Editing Research Projects & Content
 
 - **Site-wide settings:** Edit lab name, description, email, GitHub link, research pillars, and principles in `src/data/site.ts`.
-- **Adding a project showcase page:** Create a new `.md` file in `src/content/projects/` (for example, `src/content/projects/my-new-project.md`). It automatically appears on `/projects/`, gets its own page at `/projects/my-new-project/`, and appears on the home page when `featured: true`:
+- **One folder per project:** Create a folder inside `src/content/projects/<project-slug>/` with an `index.md` file plus any images, diagrams, PDFs, or downloadable files belonging to that project:
+
+  ```text
+  src/content/projects/my-new-project/
+  ├── index.md
+  ├── architecture.png
+  └── datasheet.pdf
+  ```
+
+  - The folder automatically publishes at **`/projects/<project-slug>/`**, appears on `/projects/`, and appears on the home page when `featured: true`.
+  - Reference co-located images or downloadable files right next to `index.md` with relative paths:
+    ```markdown
+    ![System Architecture](./architecture.png)
+
+    [Download Datasheet (PDF)](./datasheet.pdf)
+    ```
+  - Example `src/content/projects/my-new-project/index.md` frontmatter:
 
   ```markdown
   ---
   code: 'KLR-05'
-  title: 'Project Title'
+  title: 'Project or Paper Title'
   subtitle: 'Short one-line technical subtitle'
   summary: 'Brief abstract displayed on project cards and page metadata.'
-  category: 'Computational Science' # Computational Science | Hardware & Instrumentation | Applied Physics | Open Scientific Software
-  status: 'Active'                  # Active | Prototype | Published | Archived
-  year: '2026'
+  category: 'Clinical & Biomedical Research' # Clinical & Biomedical Research | RF Sensing & Instrumentation | Precision Mechatronics & Actuators | Open Scientific Infrastructure
+  status: 'Published'                        # Published | Active | Prototype | Grant-Seeking
   featured: true
   order: 5
-  lead: 'KLau Research Group'
+  authors: ['Author One', 'Author Two']
+  venue: 'Journal or Conference Name'
+  affiliations: 'Partner Institutions, Ontario, Canada'
+  funding: 'Granting agency or sponsor acknowledgment'
+  doi: 'https://doi.org/...'
+  pdfs:                                      # Co-located PDFs inside this project folder
+    - label: 'Full Paper (PDF)'
+      file: 'paper.pdf'
   tags: ['Tag 1', 'Tag 2']
   metrics:
     - label: 'Key Metric'
       value: 'Value'
-  links:
-    repo: 'https://github.com/angrycircuit/example'
   ---
 
   ## Overview
@@ -180,42 +206,9 @@ Open the local URL printed in your terminal (default **`http://localhost:4321`**
 
 ---
 
-## 5. Deploying to GitHub Pages (`klau.ca` + Cloudflare DNS)
+## 5. Deploying to GitHub Pages (`klau.ca`)
 
 Deployments are automated by `.github/workflows/deploy.yml` whenever commits are pushed to the `main` branch.
-
-### One-Time Setup
-
-1. **Push the `main` branch to GitHub:**
-   ```bash
-   git push -u origin main
-   ```
-2. **Enable GitHub Actions as the Pages source:**
-   - Open `https://github.com/angrycircuit/klau.ca/settings/pages`
-   - Under **Build and deployment → Source**, select **GitHub Actions**.
-3. **Configure DNS records in Cloudflare (`klau.ca` → DNS → Records):**
-
-   | Type | Name | Target / Value | Proxy status |
-   | --- | --- | --- | --- |
-   | `A` | `@` | `185.199.108.153` | **DNS only** (grey cloud) |
-   | `A` | `@` | `185.199.109.153` | **DNS only** (grey cloud) |
-   | `A` | `@` | `185.199.110.153` | **DNS only** (grey cloud) |
-   | `A` | `@` | `185.199.111.153` | **DNS only** (grey cloud) |
-   | `AAAA` *(optional)* | `@` | `2606:50c0:8000::153` | **DNS only** (grey cloud) |
-   | `AAAA` *(optional)* | `@` | `2606:50c0:8001::153` | **DNS only** (grey cloud) |
-   | `AAAA` *(optional)* | `@` | `2606:50c0:8002::153` | **DNS only** (grey cloud) |
-   | `AAAA` *(optional)* | `@` | `2606:50c0:8003::153` | **DNS only** (grey cloud) |
-   | `CNAME` | `www` | `angrycircuit.github.io` | **DNS only** (grey cloud) |
-
-4. **Attach the custom domain in GitHub Pages:**
-   - Under **Settings → Pages → Custom domain**, enter `klau.ca` and click **Save**.
-   - Keep Cloudflare records set to **DNS only (grey cloud)** while GitHub verifies DNS and provisions your TLS certificate.
-   - Once verified, enable **Enforce HTTPS**.
-   - *(Optional)* If you later enable Cloudflare proxy (**orange cloud**), first set Cloudflare **SSL/TLS → Overview** to **Full (strict)** to avoid redirect loops.
-5. **Run the initial workflow (if needed):**
-   - Open `https://github.com/angrycircuit/klau.ca/actions`, select **Deploy KLau Research Website to GitHub Pages**, and click **Run workflow**.
-
-### Day-to-Day Deployment Workflow
 
 Whenever you make changes on Windows, Ubuntu, or macOS:
 

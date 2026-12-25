@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import projectAssets from './src/integrations/project-assets.mjs';
 
 // https://astro.build/config
 // Update `site` to your final domain (e.g. https://klau.ca or https://<username>.github.io).
@@ -8,4 +9,5 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://klau.ca',
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'ignore',
+  integrations: [projectAssets()],
 });

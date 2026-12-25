@@ -250,6 +250,11 @@ p {
   color: var(--status-arch-fg);
 }
 
+.status-grant {
+  background: #fef3c7;
+  color: #92400e;
+}
+
 .mono {
   font-family: var(--font-mono);
 }
@@ -286,6 +291,14 @@ p {
 
 .prose p {
   color: #1e293b;
+}
+
+.prose img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  margin-block: 1.5rem;
 }
 
 .prose ul,

@@ -2,129 +2,112 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { SITE, RESEARCH_PILLARS, PRINCIPLES } from '../data/site';
+import {
+  SITE,
+  RESEARCH_PILLARS,
+  GRANT_PILLARS,
+  TRACK_RECORD_INSTITUTIONS,
+} from '../data/site';
 import { withBase } from '../utils/url';
 
 const allProjects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const featuredProjects = allProjects.filter((p) => p.data.featured);
+const totalPapers = allProjects.reduce((sum, p) => sum + p.data.pdfs.length, 0);
 ---
 
-<BaseLayout title={`${SITE.name} — Science & Technology Research`}>
+<BaseLayout title={`${SITE.name} — Ontario Not-for-Profit Research Organization`}>
   <!-- Hero -->
   <section class="hero grid-surface">
     <div class="container hero-grid">
       <div class="hero-copy">
         <span class="hero-badge mono">
           <span class="pulse-dot" aria-hidden="true"></span>
-          Independent Science &amp; Technology Research
+          Ontario Not-for-Profit Research Corporation
         </span>
         <h1 class="hero-title">
-          Advancing foundational science through <span>precision engineering</span>.
+          Public-interest science &amp; <span>translational engineering</span>.
         </h1>
         <p class="hero-lead">
-          {SITE.name} is an independent research laboratory exploring the frontier of computational
-          science, precision instrumentation, autonomous hardware, and open scientific software.
+          {SITE.name} is an Ontario not-for-profit research organization dedicated to peer-reviewed
+          investigation across clinical health sciences, RF instrumentation, and precision
+          mechatronics—partnering with academic institutions, hospitals, and granting agencies to
+          deliver open scientific impact.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href={withBase('/projects/')}>
-            Explore Research Projects
+          <a class="btn btn-primary" href={withBase('/funding/')}>
+            Grant &amp; Funding Partnerships
             <span aria-hidden="true">&rarr;</span>
           </a>
-          <a class="btn btn-outline" href={withBase('/about/')}>About the Lab</a>
+          <a class="btn btn-outline" href={withBase('/projects/')}>
+            View Projects ({allProjects.length})
+          </a>
         </div>
 
         <dl class="hero-stats">
           <div>
-            <dt class="mono">Focus Areas</dt>
-            <dd>04 Disciplines</dd>
+            <dt class="mono">Legal Structure</dt>
+            <dd>Ontario NFP (ONCA)</dd>
           </div>
           <div>
-            <dt class="mono">Active Showcase</dt>
-            <dd>{String(allProjects.length).padStart(2, '0')} Programs</dd>
+            <dt class="mono">Published Archive</dt>
+            <dd>{String(totalPapers).padStart(2, '0')} Peer-Reviewed Papers</dd>
           </div>
           <div>
-            <dt class="mono">Ethos</dt>
-            <dd>First Principles</dd>
+            <dt class="mono">Mandate</dt>
+            <dd>Open Public Benefit</dd>
           </div>
         </dl>
       </div>
 
-      <div class="hero-visual" aria-hidden="true">
-        <div class="schematic-card">
-          <div class="schematic-header mono">
-            <span>LAB // TELEMETRY &amp; MODELING</span>
-            <span class="schematic-live">ONLINE</span>
+      <div class="hero-visual">
+        <div class="profile-card">
+          <div class="profile-header mono">
+            <span>INSTITUTIONAL PROFILE</span>
+            <span class="profile-status">GRANT-READY</span>
           </div>
-          <svg class="schematic-svg" viewBox="0 0 420 290" fill="none">
-            <defs>
-              <linearGradient id="waveGrad" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.2" />
-                <stop offset="50%" stop-color="#38BDF8" stop-opacity="1" />
-                <stop offset="100%" stop-color="#818CF8" stop-opacity="0.7" />
-              </linearGradient>
-              <linearGradient id="areaGrad" x1="0" y1="80" x2="0" y2="230" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
-                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-
-            <!-- Coordinate axes & grid -->
-            <g stroke="#1E293B" stroke-width="1">
-              <line x1="32" y1="40" x2="396" y2="40" />
-              <line x1="32" y1="90" x2="396" y2="90" />
-              <line x1="32" y1="140" x2="396" y2="140" />
-              <line x1="32" y1="190" x2="396" y2="190" />
-              <line x1="32" y1="240" x2="396" y2="240" />
-              <line x1="92" y1="30" x2="92" y2="250" />
-              <line x1="172" y1="30" x2="172" y2="250" />
-              <line x1="252" y1="30" x2="252" y2="250" />
-              <line x1="332" y1="30" x2="332" y2="250" />
-            </g>
-
-            <!-- Area fill under curve -->
-            <path
-              d="M32 195 C80 185, 105 95, 150 112 C195 128, 218 68, 265 92 C312 116, 340 162, 396 118 L396 240 L32 240 Z"
-              fill="url(#areaGrad)"
-            />
-
-            <!-- Primary waveform -->
-            <path
-              d="M32 195 C80 185, 105 95, 150 112 C195 128, 218 68, 265 92 C312 116, 340 162, 396 118"
-              stroke="url(#waveGrad)"
-              stroke-width="2.5"
-              stroke-linecap="round"
-            />
-
-            <!-- Secondary reference trace -->
-            <path
-              d="M32 212 C95 202, 130 158, 190 166 C248 174, 285 135, 340 144 C368 148, 382 142, 396 138"
-              stroke="#64748B"
-              stroke-width="1.4"
-              stroke-dasharray="4 4"
-            />
-
-            <!-- Measurement nodes -->
-            <g>
-              <circle cx="150" cy="112" r="5" fill="#0B1220" stroke="#38BDF8" stroke-width="2.5" />
-              <circle cx="265" cy="92" r="5" fill="#0B1220" stroke="#38BDF8" stroke-width="2.5" />
-              <circle cx="396" cy="118" r="5" fill="#38BDF8" />
-            </g>
-
-            <!-- Callout labels -->
-            <g fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">
-              <text x="34" y="268">t = 0.00 ms</text>
-              <text x="172" y="268">RESIDUAL &lt; 1e-9</text>
-              <text x="336" y="268">f_s = 250 kHz</text>
-            </g>
-          </svg>
-          <div class="schematic-footer mono">
-            <span>KLAU RESEARCH INC.</span>
-            <span>COMPUTATION &middot; HARDWARE &middot; PHYSICS</span>
+          <dl class="profile-rows">
+            <div>
+              <dt class="mono">Organization</dt>
+              <dd>{SITE.name}</dd>
+            </div>
+            <div>
+              <dt class="mono">Incorporation</dt>
+              <dd>Ontario Not-for-Profit (Non-Share Capital)</dd>
+            </div>
+            <div>
+              <dt class="mono">Jurisdiction</dt>
+              <dd>{SITE.location}</dd>
+            </div>
+            <div>
+              <dt class="mono">Research Domains</dt>
+              <dd>Clinical Trials &middot; RF Sensing &middot; Piezoceramic Mechatronics</dd>
+            </div>
+            <div>
+              <dt class="mono">Dissemination</dt>
+              <dd>Peer-Reviewed Journals, Open Access &amp; Reproducible Hardware</dd>
+            </div>
+          </dl>
+          <div class="profile-footer">
+            <a class="profile-link mono" href={withBase('/funding/')}>
+              Review Grant Alignment &amp; Capabilities &rarr;
+            </a>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Track Record Strip -->
+  <section class="track-record" aria-label="Investigator research and funding track record">
+    <div class="container track-inner">
+      <span class="track-label mono">
+        Prior investigator research conducted with &amp; supported by:
+      </span>
+      <ul class="track-list">
+        {TRACK_RECORD_INSTITUTIONS.map((inst) => <li class="mono">{inst}</li>)}
+      </ul>
     </div>
   </section>
 
@@ -133,11 +116,12 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Research Agenda</span>
-          <h2 class="section-title">Core areas of inquiry</h2>
+          <span class="eyebrow">Research Program</span>
+          <h2 class="section-title">Interdisciplinary areas of inquiry</h2>
           <p class="section-lead">
-            Our work bridges theoretical modeling and real-world physical systems—building tools,
-            instruments, and algorithms that stand up to experimental scrutiny.
+            Our research portfolio spans human clinical trials, software-defined RF instrumentation,
+            and high-force micro-positioning actuators—grounded in experimental rigor and open
+            scientific reporting.
           </p>
         </div>
       </div>
@@ -161,20 +145,20 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
     </div>
   </section>
 
-  <!-- Featured Projects -->
+  <!-- Featured Publications & Projects -->
   <section class="section projects-band">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Project Showcase</span>
-          <h2 class="section-title">Selected research programs</h2>
+          <span class="eyebrow">Research Portfolio</span>
+          <h2 class="section-title">Featured papers &amp; research dossiers</h2>
           <p class="section-lead">
-            Explore active prototypes, experimental benchmarks, and open-source infrastructure from
-            across the laboratory.
+            Peer-reviewed studies and engineering designs demonstrating our team's scientific
+            methodology, experimental validation, and translational potential.
           </p>
         </div>
         <a class="btn btn-outline" href={withBase('/projects/')}>
-          View All Projects ({allProjects.length}) <span aria-hidden="true">&rarr;</span>
+          All Projects &amp; Papers ({allProjects.length}) <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
 
@@ -184,21 +168,28 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
     </div>
   </section>
 
-  <!-- Principles Band -->
-  <section class="section principles-band">
+  <!-- Grant Readiness Band -->
+  <section class="section grant-band">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow eyebrow-inverse">Methodology</span>
-          <h2 class="section-title title-inverse">How we conduct research</h2>
+          <span class="eyebrow eyebrow-inverse">Grant Funding &amp; Stewardship</span>
+          <h2 class="section-title title-inverse">Built for accountable, grant-funded research</h2>
+          <p class="section-lead lead-inverse">
+            We partner with funding agencies, foundations, universities, and hospitals to execute
+            rigorous, milestone-driven scientific studies in the public interest.
+          </p>
         </div>
+        <a class="btn btn-outline-inverse" href={withBase('/funding/')}>
+          Explore Grant Pathways &rarr;
+        </a>
       </div>
 
-      <div class="principles-grid">
+      <div class="grant-grid">
         {
-          PRINCIPLES.map((item, idx) => (
-            <div class="principle-card">
-              <span class="principle-num mono">0{idx + 1}</span>
+          GRANT_PILLARS.map((item, idx) => (
+            <div class="grant-card">
+              <span class="grant-num mono">0{idx + 1}</span>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
             </div>
@@ -208,23 +199,24 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
     </div>
   </section>
 
-  <!-- Contact / Collaboration CTA -->
+  <!-- Contact / Grant Partnership CTA -->
   <section id="contact" class="section">
     <div class="container">
       <div class="cta-panel">
         <div>
-          <span class="eyebrow">Collaborate</span>
-          <h2 class="section-title">Interested in partnering on a research problem?</h2>
+          <span class="eyebrow">Grants &amp; Collaborations</span>
+          <h2 class="section-title">Discuss a grant proposal or research partnership</h2>
           <p class="section-lead">
-            We welcome technical dialogue with academic labs, deep-tech engineering teams, and
-            independent researchers exploring hard scientific problems.
+            Program officers, philanthropic foundations, and academic or clinical principal
+            investigators can reach out directly to request capability statements, co-applicant
+            documentation, or letters of collaboration.
           </p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-accent" href={`mailto:${SITE.email}`}>
+          <a class="btn btn-accent" href={`mailto:${SITE.email}?subject=Research%20Grant%20%26%20Partnership%20Inquiry`}>
             Email {SITE.email}
           </a>
-          <a class="btn btn-outline" href={withBase('/projects/')}>Browse Project Archive</a>
+          <a class="btn btn-outline" href={withBase('/funding/')}>Funding &amp; Governance Info</a>
         </div>
       </div>
     </div>
@@ -233,16 +225,16 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
 
 <style>
   .hero {
-    padding-block: 5rem 4.75rem;
+    padding-block: 4.75rem 4.5rem;
     border-bottom: 1px solid var(--border);
     background-color: var(--bg);
   }
 
   .hero-grid {
     display: grid;
-    grid-template-columns: 1.15fr 0.95fr;
+    grid-template-columns: 1.15fr 0.9fr;
     align-items: center;
-    gap: 3.5rem;
+    gap: 3.25rem;
   }
 
   .hero-badge {
@@ -256,7 +248,7 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
     border: 1px solid rgba(3, 105, 161, 0.2);
     padding: 0.34rem 0.75rem;
     border-radius: 999px;
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.35rem;
   }
 
   .pulse-dot {
@@ -267,9 +259,9 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
   }
 
   .hero-title {
-    font-size: clamp(2.35rem, 4.4vw, 3.6rem);
+    font-size: clamp(2.35rem, 4.3vw, 3.5rem);
     line-height: 1.08;
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.3rem;
   }
 
   .hero-title span {
@@ -277,9 +269,9 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
   }
 
   .hero-lead {
-    font-size: 1.12rem;
+    font-size: 1.08rem;
     color: var(--text-secondary);
-    max-width: 54ch;
+    max-width: 56ch;
     margin-bottom: 2rem;
   }
 
@@ -287,20 +279,20 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
     display: flex;
     flex-wrap: wrap;
     gap: 0.85rem;
-    margin-bottom: 2.75rem;
+    margin-bottom: 2.5rem;
   }
 
   .hero-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
-    padding-top: 1.65rem;
+    padding-top: 1.5rem;
     border-top: 1px solid var(--border);
     margin: 0;
   }
 
   .hero-stats dt {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--text-muted);
@@ -310,48 +302,120 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
   .hero-stats dd {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-weight: 600;
     color: var(--text);
   }
 
-  .schematic-card {
+  .profile-card {
     background: var(--bg-ink);
+    color: var(--text-inverse);
     border: 1px solid #1e293b;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: 0 24px 55px -20px rgba(11, 18, 32, 0.45);
+    box-shadow: 0 24px 55px -20px rgba(11, 18, 32, 0.42);
   }
 
-  .schematic-header,
-  .schematic-footer {
+  .profile-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.85rem 1.2rem;
+    padding: 0.9rem 1.35rem;
     font-size: 0.72rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.07em;
     color: #94a3b8;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
   }
 
-  .schematic-header {
-    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-  }
-
-  .schematic-footer {
-    border-top: 1px solid rgba(148, 163, 184, 0.14);
-    background: rgba(15, 23, 42, 0.65);
-  }
-
-  .schematic-live {
+  .profile-status {
     color: #4ade80;
     font-weight: 600;
   }
 
-  .schematic-svg {
-    width: 100%;
-    height: auto;
-    padding: 0.5rem 0.4rem;
+  .profile-rows {
+    margin: 0;
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .profile-rows div {
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+
+  .profile-rows div:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .profile-rows dt {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-bright);
+    margin-bottom: 0.25rem;
+  }
+
+  .profile-rows dd {
+    margin: 0;
+    font-size: 0.94rem;
+    color: #f1f5f9;
+  }
+
+  .profile-footer {
+    padding: 0.95rem 1.35rem;
+    background: rgba(15, 23, 42, 0.75);
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+  }
+
+  .profile-link {
+    font-size: 0.78rem;
+    color: var(--accent-bright);
+    font-weight: 500;
+  }
+
+  .profile-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Track Record Strip */
+  .track-record {
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border);
+    padding-block: 1.35rem;
+  }
+
+  .track-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .track-label {
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .track-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .track-list li {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
   }
 
   /* Research Pillars */
@@ -414,8 +478,8 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
     gap: 1.35rem;
   }
 
-  /* Principles */
-  .principles-band {
+  /* Grant Band */
+  .grant-band {
     background: var(--bg-ink);
     color: var(--text-inverse);
   }
@@ -432,33 +496,37 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
     color: var(--text-inverse);
   }
 
-  .principles-grid {
+  .lead-inverse {
+    color: var(--text-inverse-muted);
+  }
+
+  .grant-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
   }
 
-  .principle-card {
+  .grant-card {
     background: var(--bg-ink-elevated);
     border: 1px solid var(--border-dark);
     border-radius: var(--radius-md);
     padding: 1.75rem;
   }
 
-  .principle-num {
+  .grant-num {
     display: inline-block;
     font-size: 0.82rem;
     color: var(--accent-bright);
     margin-bottom: 0.9rem;
   }
 
-  .principle-card h3 {
+  .grant-card h3 {
     color: var(--text-inverse);
     font-size: 1.2rem;
     margin-bottom: 0.65rem;
   }
 
-  .principle-card p {
+  .grant-card p {
     color: var(--text-inverse-muted);
     font-size: 0.95rem;
   }
@@ -489,7 +557,7 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
     }
 
     .projects-grid,
-    .principles-grid {
+    .grant-grid {
       grid-template-columns: 1fr;
     }
   }

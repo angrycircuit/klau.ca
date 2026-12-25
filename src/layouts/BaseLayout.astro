@@ -59,7 +59,7 @@ const year = new Date().getFullYear();
           </span>
           <span class="brand-text">
             <strong>{SITE.name}</strong>
-            <span class="brand-sub mono">{SITE.domain}</span>
+            <span class="brand-sub mono">Ontario Not-for-Profit Research</span>
           </span>
         </a>
 
@@ -82,7 +82,9 @@ const year = new Date().getFullYear();
               const isActive =
                 link.href === '/projects/' && currentPath.includes('/projects')
                   ? true
-                  : link.href === '/about/' && currentPath.includes('/about');
+                  : link.href === '/funding/' && currentPath.includes('/funding')
+                    ? true
+                    : link.href === '/about/' && currentPath.includes('/about');
               return (
                 <a class:list={['nav-link', { active: isActive }]} href={resolvedHref}>
                   {link.label}
@@ -90,8 +92,8 @@ const year = new Date().getFullYear();
               );
             })
           }
-          <a class="btn btn-primary nav-cta" href={withBase('/projects/')}>
-            Explore Projects
+          <a class="btn btn-primary nav-cta" href={withBase('/funding/')}>
+            Partner &amp; Fund
           </a>
         </nav>
       </div>
@@ -119,23 +121,24 @@ const year = new Date().getFullYear();
             <strong>{SITE.name}</strong>
           </div>
           <p class="footer-desc">
-            Independent science and technology research laboratory advancing computational systems,
-            instrumentation, and open engineering.
+            {SITE.legalStatus} advancing public-interest clinical research, scientific
+            instrumentation, and precision engineering through peer-reviewed investigation and
+            grant-funded collaboration.
           </p>
         </div>
 
         <div class="footer-col">
-          <h3 class="footer-heading mono">Navigation</h3>
+          <h3 class="footer-heading mono">Organization</h3>
           <ul>
             <li><a href={withBase('/')}>Home</a></li>
-            <li><a href={withBase('/projects/')}>Research Projects</a></li>
-            <li><a href={withBase('/about/')}>About the Lab</a></li>
-            <li><a href={withBase('/#contact')}>Collaborate</a></li>
+            <li><a href={withBase('/projects/')}>Projects &amp; Publications</a></li>
+            <li><a href={withBase('/funding/')}>Funding &amp; Grant Partnerships</a></li>
+            <li><a href={withBase('/about/')}>About &amp; Governance</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h3 class="footer-heading mono">Connect</h3>
+          <h3 class="footer-heading mono">Grant &amp; Research Inquiries</h3>
           <ul>
             <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
             <li><a href={SITE.githubUrl} target="_blank" rel="noreferrer">GitHub</a></li>
@@ -145,8 +148,8 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="container footer-bottom">
-        <p>&copy; {year} {SITE.name}. All rights reserved.</p>
-        <p class="mono footer-build">Built with Astro &middot; Deployed on GitHub Pages</p>
+        <p>&copy; {year} {SITE.name} &middot; {SITE.legalStatus}</p>
+        <p class="mono footer-build">Public-Interest Science &amp; Engineering &middot; {SITE.domain}</p>
       </div>
     </footer>
 
@@ -169,7 +172,7 @@ const year = new Date().getFullYear();
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(248, 250, 252, 0.88);
+    background: rgba(248, 250, 252, 0.9);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
@@ -202,21 +205,22 @@ const year = new Date().getFullYear();
   }
 
   .brand-sub {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     color: var(--text-muted);
   }
 
   .site-nav {
     display: flex;
     align-items: center;
-    gap: 1.75rem;
+    gap: 1.5rem;
   }
 
   .nav-link {
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     font-weight: 500;
     color: var(--text-secondary);
     transition: color 0.15s ease;
+    white-space: nowrap;
   }
 
   .nav-link:hover,
@@ -227,6 +231,7 @@ const year = new Date().getFullYear();
   .nav-cta {
     padding: 0.56rem 1rem;
     font-size: 0.88rem;
+    white-space: nowrap;
   }
 
   .menu-toggle {
@@ -274,7 +279,7 @@ const year = new Date().getFullYear();
 
   .footer-desc {
     color: var(--text-inverse-muted);
-    max-width: 44ch;
+    max-width: 46ch;
     font-size: 0.94rem;
   }
 
@@ -325,7 +330,7 @@ const year = new Date().getFullYear();
     font-size: 0.76rem;
   }
 
-  @media (max-width: 820px) {
+  @media (max-width: 920px) {
     .menu-toggle {
       display: flex;
     }
