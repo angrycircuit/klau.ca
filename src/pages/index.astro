@@ -17,23 +17,23 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
 const totalPapers = allProjects.reduce((sum, p) => sum + p.data.pdfs.length, 0);
 ---
 
-<BaseLayout title={`${SITE.name} — Ontario Not-for-Profit Research Organization`}>
+<BaseLayout title={`${SITE.name} — Applied STEM Research & Engineering`}>
   <!-- Hero -->
   <section class="hero grid-surface">
     <div class="container hero-grid">
       <div class="hero-copy">
         <span class="hero-badge mono">
           <span class="pulse-dot" aria-hidden="true"></span>
-          Ontario Not-for-Profit Research Corporation
+          Applied STEM Research &amp; Engineering
         </span>
         <h1 class="hero-title">
-          Public-interest science &amp; <span>translational engineering</span>.
+          Applied STEM research &amp; <span>engineering capacity</span>.
         </h1>
         <p class="hero-lead">
-          {SITE.name} is an Ontario not-for-profit research organization dedicated to peer-reviewed
-          investigation across clinical health sciences, RF instrumentation, and precision
-          mechatronics—partnering with academic institutions, hospitals, and granting agencies to
-          deliver open scientific impact.
+          {SITE.name} brings proven experience and technical capacity across clinical health
+          sciences, RF instrumentation, and precision mechatronics—partnering with academic
+          institutions, hospitals, and granting agencies to deliver peer-reviewed research and
+          validated systems.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={withBase('/funding/')}>
@@ -47,16 +47,16 @@ const totalPapers = allProjects.reduce((sum, p) => sum + p.data.pdfs.length, 0);
 
         <dl class="hero-stats">
           <div>
-            <dt class="mono">Legal Structure</dt>
-            <dd>Ontario NFP (ONCA)</dd>
+            <dt class="mono">Core Focus</dt>
+            <dd>STEM Research</dd>
           </div>
           <div>
             <dt class="mono">Published Archive</dt>
             <dd>{String(totalPapers).padStart(2, '0')} Peer-Reviewed Papers</dd>
           </div>
           <div>
-            <dt class="mono">Mandate</dt>
-            <dd>Open Public Benefit</dd>
+            <dt class="mono">Capabilities</dt>
+            <dd>Clinical &middot; RF &middot; Mechatronics</dd>
           </div>
         </dl>
       </div>
@@ -64,7 +64,7 @@ const totalPapers = allProjects.reduce((sum, p) => sum + p.data.pdfs.length, 0);
       <div class="hero-visual">
         <div class="profile-card">
           <div class="profile-header mono">
-            <span>INSTITUTIONAL PROFILE</span>
+            <span>RESEARCH CAPABILITIES</span>
             <span class="profile-status">GRANT-READY</span>
           </div>
           <dl class="profile-rows">
@@ -73,20 +73,20 @@ const totalPapers = allProjects.reduce((sum, p) => sum + p.data.pdfs.length, 0);
               <dd>{SITE.name}</dd>
             </div>
             <div>
-              <dt class="mono">Incorporation</dt>
-              <dd>Ontario Not-for-Profit (Non-Share Capital)</dd>
-            </div>
-            <div>
-              <dt class="mono">Jurisdiction</dt>
-              <dd>{SITE.location}</dd>
-            </div>
-            <div>
               <dt class="mono">Research Domains</dt>
               <dd>Clinical Trials &middot; RF Sensing &middot; Piezoceramic Mechatronics</dd>
             </div>
             <div>
+              <dt class="mono">Technical Capacity</dt>
+              <dd>Study Design, Prototyping, Signal Processing &amp; Finite Element Modeling</dd>
+            </div>
+            <div>
               <dt class="mono">Dissemination</dt>
               <dd>Peer-Reviewed Journals, Open Access &amp; Reproducible Hardware</dd>
+            </div>
+            <div>
+              <dt class="mono">Collaboration</dt>
+              <dd>Universities, Hospitals, Foundations &amp; R&amp;D Agencies</dd>
             </div>
           </dl>
           <div class="profile-footer">
@@ -173,11 +173,12 @@ const totalPapers = allProjects.reduce((sum, p) => sum + p.data.pdfs.length, 0);
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow eyebrow-inverse">Grant Funding &amp; Stewardship</span>
-          <h2 class="section-title title-inverse">Built for accountable, grant-funded research</h2>
+          <span class="eyebrow eyebrow-inverse">Experience &amp; Capacity</span>
+          <h2 class="section-title title-inverse">Built to execute rigorous, grant-funded STEM research</h2>
           <p class="section-lead lead-inverse">
-            We partner with funding agencies, foundations, universities, and hospitals to execute
-            rigorous, milestone-driven scientific studies in the public interest.
+            We bring the scientific track record, engineering depth, and operational capacity needed
+            to execute milestone-driven studies alongside funding agencies, foundations,
+            universities, and hospitals.
           </p>
         </div>
         <a class="btn btn-outline-inverse" href={withBase('/funding/')}>

@@ -1,10 +1,10 @@
 export const SITE = {
   name: 'KLau Research Inc.',
   shortName: 'KLau Research',
-  legalStatus: 'Ontario Not-for-Profit Corporation',
-  tagline: 'Ontario Not-for-Profit Science & Technology Research',
+  legalStatus: 'Not-for-Profit Research Corporation',
+  tagline: 'Applied STEM Research & Engineering',
   description:
-    'KLau Research Inc. is an Ontario not-for-profit research organization advancing public-interest clinical research, scientific instrumentation, RF sensing, and precision mechatronics through peer-reviewed investigation and grant-supported collaboration.',
+    'KLau Research Inc. is a STEM research organization with proven experience and capacity across clinical research, scientific instrumentation, RF sensing, and precision mechatronics through peer-reviewed investigation and grant-supported collaboration.',
   domain: 'klau.ca',
   email: 'research@klau.ca',
   location: 'Toronto, Ontario, Canada',
@@ -61,12 +61,12 @@ export const RESEARCH_PILLARS = [
 
 export const GRANT_PILLARS = [
   {
-    title: 'Public-Interest NFP Mandate',
-    body: 'Incorporated as an Ontario not-for-profit corporation without share capital, directing grant funding strictly toward scientific discovery, experimental validation, and public knowledge mobilization.',
+    title: 'Proven Peer-Reviewed Experience',
+    body: 'Investigators and collaborators bring published work across Oxford University Press Rheumatology, IEEE conferences, and NSERC-supported mechanical engineering research networks.',
   },
   {
-    title: 'Peer-Reviewed Track Record',
-    body: 'Investigators and collaborators bring published work across Oxford University Press Rheumatology, IEEE conferences, and NSERC-supported mechanical engineering research networks in Ontario.',
+    title: 'Multidisciplinary Technical Capacity',
+    body: 'End-to-end execution across clinical trial design and oversight, custom RF and embedded instrumentation, finite element modeling, and experimental hardware validation.',
   },
   {
     title: 'Translational & Interdisciplinary Bridge',
@@ -108,15 +108,15 @@ export const FUNDING_PATHWAYS = [
     deliverables: [
       'Classroom & exhibit-ready demonstration hardware',
       'Open-source educational modules and technical documentation',
-      'Public workshops and institutional demonstrations across Ontario',
+      'Public workshops and institutional demonstrations',
     ],
   },
 ] as const;
 
 export const GOVERNANCE_COMMITMENTS = [
   {
-    title: 'Ontario Not-for-Profit Governance (ONCA)',
-    body: 'Operates as an Ontario not-for-profit corporation with dedicated financial stewardship ensuring grant funds support direct research personnel, instrumentation, ethics compliance, and dissemination.',
+    title: 'Independent Research Governance',
+    body: 'Operates as a non-share-capital not-for-profit corporation with dedicated financial stewardship ensuring grant funds support direct research personnel, instrumentation, ethics compliance, and dissemination.',
   },
   {
     title: 'Ethics, Integrity & Open Science',

@@ -26,9 +26,9 @@ Static science & technology research website built with [Astro](https://astro.bu
     │   └── project-assets.mjs    # Serves & copies co-located project files
     ├── layouts/BaseLayout.astro  # Global header, footer, SEO metadata
     ├── pages/
-    │   ├── index.astro           # Landing page (Ontario NFP & grant overview)
+    │   ├── index.astro           # Landing page (STEM research & grant overview)
     │   ├── funding.astro         # Grant pathways, governance & partner readiness
-    │   ├── about.astro           # About KLau Research Inc. & NFP mandate
+    │   ├── about.astro           # About KLau Research Inc. & capabilities
     │   ├── 404.astro             # Custom 404 page
     │   └── projects/
     │       ├── index.astro       # Filterable projects & publications archive
