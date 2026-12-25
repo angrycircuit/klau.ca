@@ -12,11 +12,7 @@ import { withBase } from '../utils/url';
     <div class="container">
       <span class="eyebrow">About {SITE.name}</span>
       <h1 class="page-title">Applied STEM research backed by experience and execution capacity.</h1>
-      <p class="page-lead">
-        {SITE.name} is an independent research organization advancing peer-reviewed science and
-        engineering across clinical health sciences, RF instrumentation, and precision
-        mechatronics.
-      </p>
+      <p class="page-lead">{SITE.mission}</p>
     </div>
   </section>
 
@@ -24,13 +20,14 @@ import { withBase } from '../utils/url';
     <div class="container about-grid">
       <div class="prose">
         <h2>Mission &amp; Capacity</h2>
+        <blockquote>
+          <p>{SITE.mission}</p>
+        </blockquote>
         <p>
-          <strong>{SITE.name}</strong> conducts and supports rigorous scientific inquiry where
-          translational engineering and clinical science intersect—from rare paediatric disease
-          interventions to accessible RF sensing and precision actuation hardware. Based in{' '}
-          {SITE.location} and structured as a non-share-capital not-for-profit corporation, we
-          direct resources squarely toward experimental capability, research personnel, and durable
-          scientific outcomes.
+          Based in {SITE.location}, <strong>{SITE.name}</strong> directs resources squarely toward
+          experimental capability, research personnel, and durable scientific outcomes where
+          artificial intelligence, computing, RF/SDR instrumentation, mechatronics, and healthcare
+          technology intersect.
         </p>
 
         <h2>Research Domains</h2>
@@ -75,7 +72,7 @@ import { withBase } from '../utils/url';
               Funding &amp; Grant Alignment &rarr;
             </a>
             <a class="btn btn-outline" href={withBase('/projects/')}>
-              View Publications
+              View Team Track Record
             </a>
           </div>
         </div>

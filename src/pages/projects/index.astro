@@ -12,18 +12,26 @@ const categories = Array.from(new Set(projects.map((p) => p.data.category)));
 ---
 
 <BaseLayout
-  title={`Projects & Publications — ${SITE.name}`}
-  description={`Peer-reviewed papers, clinical studies, RF instrumentation, and precision mechatronics projects from ${SITE.name}.`}
+  title={`Team Projects & Track Record — ${SITE.name}`}
+  description={`Prior peer-reviewed papers, clinical studies, RF instrumentation, and precision mechatronics projects completed by members of the ${SITE.name} team.`}
 >
   <section class="page-hero grid-surface">
     <div class="container">
-      <span class="eyebrow">Projects &amp; Publications</span>
-      <h1 class="page-title">Peer-Reviewed Research Archive</h1>
+      <span class="eyebrow">Team Track Record &amp; Capabilities</span>
+      <h1 class="page-title">Prior Research &amp; Publications by Our Team</h1>
       <p class="page-lead">
-        Explore published clinical studies, instrumentation prototypes, and mechanical engineering
-        papers demonstrating the research capabilities and public-interest impact of {SITE.name}
-        and its collaborators.
+        Selected peer-reviewed papers, clinical studies, and engineering prototypes completed by
+        members of the KLau Research team across clinical health sciences, RF/SDR instrumentation,
+        and precision mechatronics.
       </p>
+
+      <div class="attribution-banner" role="note">
+        <strong class="mono">Attribution Notice:</strong> The works showcased below were conducted
+        and published by members of the KLau Research team during prior or affiliated appointments
+        at partner universities, hospitals, and laboratories. They are presented as a showcase of our
+        team's research history and technical capabilities, not as publications issued directly by{' '}
+        {SITE.name}.
+      </div>
 
       <div class="filter-bar" role="toolbar" aria-label="Filter projects by research domain">
         <button class="filter-pill active" type="button" data-filter="all">
@@ -98,7 +106,26 @@ const categories = Array.from(new Set(projects.map((p) => p.data.category)));
     max-width: 66ch;
     font-size: 1.08rem;
     color: var(--text-secondary);
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .attribution-banner {
+    max-width: 78ch;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 0.95rem 1.2rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.75rem;
+  }
+
+  .attribution-banner strong {
+    color: var(--text);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
   .filter-bar {

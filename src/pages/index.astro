@@ -29,19 +29,14 @@ const totalPapers = allProjects.reduce((sum, p) => sum + p.data.pdfs.length, 0);
         <h1 class="hero-title">
           Applied STEM research &amp; <span>engineering capacity</span>.
         </h1>
-        <p class="hero-lead">
-          {SITE.name} brings proven experience and technical capacity across clinical health
-          sciences, RF instrumentation, and precision mechatronics—partnering with academic
-          institutions, hospitals, and granting agencies to deliver peer-reviewed research and
-          validated systems.
-        </p>
+        <p class="hero-lead">{SITE.mission}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={withBase('/funding/')}>
             Grant &amp; Funding Partnerships
             <span aria-hidden="true">&rarr;</span>
           </a>
           <a class="btn btn-outline" href={withBase('/projects/')}>
-            View Projects ({allProjects.length})
+            Team Track Record ({allProjects.length})
           </a>
         </div>
 
@@ -51,12 +46,12 @@ const totalPapers = allProjects.reduce((sum, p) => sum + p.data.pdfs.length, 0);
             <dd>STEM Research</dd>
           </div>
           <div>
-            <dt class="mono">Published Archive</dt>
+            <dt class="mono">Team Track Record</dt>
             <dd>{String(totalPapers).padStart(2, '0')} Peer-Reviewed Papers</dd>
           </div>
           <div>
             <dt class="mono">Capabilities</dt>
-            <dd>Clinical &middot; RF &middot; Mechatronics</dd>
+            <dd>AI &middot; RF/SDR &middot; Health Tech</dd>
           </div>
         </dl>
       </div>
@@ -74,7 +69,7 @@ const totalPapers = allProjects.reduce((sum, p) => sum + p.data.pdfs.length, 0);
             </div>
             <div>
               <dt class="mono">Research Domains</dt>
-              <dd>Clinical Trials &middot; RF Sensing &middot; Piezoceramic Mechatronics</dd>
+              <dd>AI &amp; Computing &middot; RF &amp; SDR &middot; Healthcare Technology</dd>
             </div>
             <div>
               <dt class="mono">Technical Capacity</dt>
@@ -103,7 +98,7 @@ const totalPapers = allProjects.reduce((sum, p) => sum + p.data.pdfs.length, 0);
   <section class="track-record" aria-label="Investigator research and funding track record">
     <div class="container track-inner">
       <span class="track-label mono">
-        Prior investigator research conducted with &amp; supported by:
+        Prior research by KLau Research team members conducted with &amp; supported by:
       </span>
       <ul class="track-list">
         {TRACK_RECORD_INSTITUTIONS.map((inst) => <li class="mono">{inst}</li>)}
@@ -119,9 +114,9 @@ const totalPapers = allProjects.reduce((sum, p) => sum + p.data.pdfs.length, 0);
           <span class="eyebrow">Research Program</span>
           <h2 class="section-title">Interdisciplinary areas of inquiry</h2>
           <p class="section-lead">
-            Our research portfolio spans human clinical trials, software-defined RF instrumentation,
-            and high-force micro-positioning actuators—grounded in experimental rigor and open
-            scientific reporting.
+            Our research spans artificial intelligence, computing systems, RF and software-defined
+            radio instrumentation, healthcare technology, and precision mechatronics—grounded in
+            experimental rigor and open scientific reporting.
           </p>
         </div>
       </div>
@@ -150,15 +145,16 @@ const totalPapers = allProjects.reduce((sum, p) => sum + p.data.pdfs.length, 0);
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Research Portfolio</span>
-          <h2 class="section-title">Featured papers &amp; research dossiers</h2>
+          <span class="eyebrow">Team Research Track Record</span>
+          <h2 class="section-title">Selected prior work by our team</h2>
           <p class="section-lead">
-            Peer-reviewed studies and engineering designs demonstrating our team's scientific
-            methodology, experimental validation, and translational potential.
+            Peer-reviewed studies and engineering designs authored by members of the KLau Research
+            team at partner institutions—showcased to illustrate our investigators' history and
+            technical capability rather than publications issued directly by {SITE.name}.
           </p>
         </div>
         <a class="btn btn-outline" href={withBase('/projects/')}>
-          All Projects &amp; Papers ({allProjects.length}) <span aria-hidden="true">&rarr;</span>
+          Full Team Track Record ({allProjects.length}) <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
 

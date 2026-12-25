@@ -1,5 +1,5 @@
 ---
-code: 'KLR-RF-01'
+code: 'REF-02'
 title: 'SDR-Based Sequential Wave Imprinting Machine (SWIM)'
 subtitle: 'Phase-coherent augmented reality visualization of electromagnetic waves using software-defined radio'
 summary: 'A real-time RF sensing and phenomenological augmented reality platform combining dual clock-synchronized HackRF One software-defined radios with a software lock-in amplifier to make 915 MHz electromagnetic waveforms directly visible and photographable in physical space.'

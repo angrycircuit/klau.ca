@@ -18,10 +18,7 @@ import { withBase } from '../utils/url';
       <span class="eyebrow">Funding &amp; Partnerships</span>
       <h1 class="page-title">Partnering with funding agencies, foundations, and academic investigators.</h1>
       <p class="page-lead">
-        {SITE.name} combines peer-reviewed STEM research experience with hands-on technical
-        capacity across clinical investigation, RF instrumentation, and precision mechatronics.
-        Grant funding is directed straight toward rigorous research execution, experimental
-        validation, and open knowledge mobilization.
+        {SITE.mission}
       </p>
       <div class="hero-actions">
         <a
@@ -31,7 +28,7 @@ import { withBase } from '../utils/url';
           Request Capability Statement
         </a>
         <a class="btn btn-outline" href={withBase('/projects/')}>
-          Inspect Published Track Record
+          Inspect Team Track Record
         </a>
       </div>
     </div>
@@ -45,8 +42,8 @@ import { withBase } from '../utils/url';
           <span class="eyebrow">Priority Programs</span>
           <h2 class="section-title">Active areas seeking grant support</h2>
           <p class="section-lead">
-            Our current research roadmap builds directly on peer-reviewed foundations across
-            paediatric clinical research, SDR-based RF sensing, and precision piezoceramic
+            Our proposed research roadmap builds on the prior peer-reviewed experience of our team
+            members across clinical research, SDR-based RF sensing, and precision piezoceramic
             actuation.
           </p>
         </div>
@@ -104,9 +101,11 @@ import { withBase } from '../utils/url';
       </div>
 
       <div class="sponsor-box">
-        <span class="mono sponsor-label">Prior Investigator Funding &amp; Institutional Context</span>
+        <span class="mono sponsor-label">Prior Research Context of Team Members</span>
         <p>
-          Work in our published portfolio has been conducted across and supported by:
+          Prior peer-reviewed studies authored by members of our team (showcased to demonstrate
+          history and capability, not directly published by {SITE.name}) were conducted across and
+          supported by:
         </p>
         <ul class="sponsor-list">
           {TRACK_RECORD_INSTITUTIONS.map((inst) => <li class="mono">{inst}</li>)}

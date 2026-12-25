@@ -55,7 +55,7 @@ const statusClass =
     <header class="dossier-hero grid-surface">
       <div class="container">
         <a class="back-link mono" href={withBase('/projects/')}>
-          &larr; All Projects &amp; Publications
+          &larr; All Team Projects &amp; Track Record
         </a>
 
         <div class="dossier-meta-row">
@@ -102,13 +102,22 @@ const statusClass =
     </header>
 
     <div class="container dossier-layout section-tight">
-      <div class="dossier-content prose">
-        <Content />
+      <div class="dossier-main">
+        <div class="attribution-note" role="note">
+          <strong class="mono">Team Capability Showcase:</strong> This work was completed and
+          published by members of the KLau Research team under the institutional affiliations
+          listed in the metadata{affiliations ? ` (${affiliations})` : ''}. It is presented here to
+          demonstrate team history and technical capability, not as a publication issued directly by{' '}
+          {SITE.name}.
+        </div>
+        <div class="dossier-content prose">
+          <Content />
+        </div>
       </div>
 
       <aside class="dossier-sidebar">
         <div class="sidebar-card">
-          <h2 class="sidebar-title mono">Publication Metadata</h2>
+          <h2 class="sidebar-title mono">Publication &amp; Attribution</h2>
           <dl class="meta-list">
             <div>
               <dt>Identifier</dt>
@@ -144,7 +153,7 @@ const statusClass =
           {
             affiliations && (
               <div class="sidebar-section">
-                <h3 class="sidebar-subtitle mono">Institutional Context</h3>
+                <h3 class="sidebar-subtitle mono">Published Under / Affiliations</h3>
                 <p class="sidebar-text">{affiliations}</p>
               </div>
             )
@@ -173,7 +182,7 @@ const statusClass =
           }
 
           {
-            (pdfs.length > 0 || (links && (links.repo || links.paper || links.demo))) && (
+            (pdfs.length > 0 || (links && (links.paper || links.demo))) && (
               <div class="sidebar-section">
                 <h3 class="sidebar-subtitle mono">Documents &amp; Links</h3>
                 <div class="artifact-links">
@@ -190,11 +199,6 @@ const statusClass =
                   {links?.paper && (
                     <a class="btn btn-outline" href={links.paper} target="_blank" rel="noreferrer">
                       Publisher Article / DOI
-                    </a>
-                  )}
-                  {links?.repo && (
-                    <a class="btn btn-outline" href={links.repo} target="_blank" rel="noreferrer">
-                      Source Repository
                     </a>
                   )}
                   {links?.demo && (
@@ -345,6 +349,24 @@ const statusClass =
     grid-template-columns: minmax(0, 1fr) 330px;
     gap: 3rem;
     align-items: start;
+  }
+
+  .attribution-note {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 0.95rem 1.2rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .attribution-note strong {
+    color: var(--text);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
   .sidebar-card {

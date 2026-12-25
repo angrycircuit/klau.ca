@@ -1,5 +1,5 @@
 ---
-code: 'KLR-BIO-01'
+code: 'REF-01'
 title: 'Creatine & CoQ10 in Paediatric Myositis'
 subtitle: 'Double-blinded, placebo-controlled randomized multiple-baseline clinical trial (JIIM)'
 summary: 'A proof-of-concept clinical trial at The Hospital for Sick Children evaluating oral creatine and coenzyme Q10 supplementation paired with self-paced physical activity on muscle power and quality of life in children with juvenile idiopathic inflammatory myopathies.'

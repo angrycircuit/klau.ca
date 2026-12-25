@@ -1,5 +1,5 @@
 ---
-code: 'KLR-MEC-01'
+code: 'REF-03'
 title: 'Piezoceramic Ultrasonic Motors for Precision Meso-Machining'
 subtitle: 'Modular linear/curvilinear actuator concepts and segmented-electrode E(3,1) trajectory control'
 summary: 'An NSERC CANRIMT research program addressing the 80 N thrust, 100 mm/s speed, and 0.3 µm accuracy requirements of a Reconfigurable Meso-Milling Machine Tool through modular linear/curvilinear piezoceramic architectures and a novel segmented-electrode plate-type ultrasonic motor.'

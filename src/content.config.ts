@@ -43,7 +43,6 @@ const projects = defineCollection({
       .default([]),
     links: z
       .object({
-        repo: z.string().url().optional(),
         paper: z.string().url().optional(),
         demo: z.string().url().optional(),
       })
