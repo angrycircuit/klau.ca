@@ -18,20 +18,6 @@ const projects = defineCollection({
     status: z.enum(['Published', 'Active', 'Prototype', 'Grant-Seeking']),
     featured: z.boolean().default(false),
     order: z.number().default(99),
-    authors: z.array(z.string()).default([]),
-    venue: z.string().optional(),
-    affiliations: z.string().optional(),
-    funding: z.string().optional(),
-    doi: z.string().optional(),
-    trialId: z.string().optional(),
-    pdfs: z
-      .array(
-        z.object({
-          label: z.string(),
-          file: z.string(),
-        }),
-      )
-      .default([]),
     tags: z.array(z.string()).default([]),
     metrics: z
       .array(
@@ -41,12 +27,6 @@ const projects = defineCollection({
         }),
       )
       .default([]),
-    links: z
-      .object({
-        paper: z.string().url().optional(),
-        demo: z.string().url().optional(),
-      })
-      .optional(),
   }),
 });
 

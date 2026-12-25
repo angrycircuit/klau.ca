@@ -14,7 +14,6 @@ const allProjects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const featuredProjects = allProjects.filter((p) => p.data.featured);
-const totalPapers = allProjects.reduce((sum, p) => sum + p.data.pdfs.length, 0);
 ---
 
 <BaseLayout title={`${SITE.name} — Applied STEM Research & Engineering`}>
@@ -47,7 +46,7 @@ const totalPapers = allProjects.reduce((sum, p) => sum + p.data.pdfs.length, 0);
           </div>
           <div>
             <dt class="mono">Team Track Record</dt>
-            <dd>{String(totalPapers).padStart(2, '0')} Peer-Reviewed Papers</dd>
+            <dd>{String(allProjects.length).padStart(2, '0')} Showcase Areas</dd>
           </div>
           <div>
             <dt class="mono">Capabilities</dt>

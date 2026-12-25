@@ -16,6 +16,9 @@ pnpm-debug.log*
 .env
 .env.production
 
+# local-only reference papers (never pushed to remote)
+local-papers/
+
 # local editor, OS, and AI assistant files
 .vscode/
 .idea/

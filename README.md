@@ -185,14 +185,6 @@ Open the local URL printed in your terminal (default **`http://localhost:4321`**
   status: 'Published'                        # Published | Active | Prototype | Grant-Seeking
   featured: true
   order: 5
-  authors: ['Author One', 'Author Two']
-  venue: 'Journal or Conference Name'
-  affiliations: 'Partner Institutions, Ontario, Canada'
-  funding: 'Granting agency or sponsor acknowledgment'
-  doi: 'https://doi.org/...'
-  pdfs:                                      # Co-located PDFs inside this project folder
-    - label: 'Full Paper (PDF)'
-      file: 'paper.pdf'
   tags: ['Tag 1', 'Tag 2']
   metrics:
     - label: 'Key Metric'

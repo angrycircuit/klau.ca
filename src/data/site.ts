@@ -63,7 +63,7 @@ export const RESEARCH_PILLARS = [
 export const GRANT_PILLARS = [
   {
     title: 'Proven Peer-Reviewed Experience',
-    body: 'Members of our team bring peer-reviewed experience from research published in Oxford University Press Rheumatology, IEEE conferences, and NSERC-supported mechanical engineering networks.',
+    body: 'Members of our team bring peer-reviewed research experience across clinical journals, international engineering conferences, and nationally funded mechanical engineering research networks.',
   },
   {
     title: 'Multidisciplinary Technical Capacity',

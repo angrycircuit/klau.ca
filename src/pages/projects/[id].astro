@@ -21,24 +21,7 @@ export async function getStaticPaths() {
 
 const { project, prevProject, nextProject } = Astro.props;
 const { Content } = await render(project);
-const {
-  code,
-  title,
-  subtitle,
-  summary,
-  category,
-  status,
-  authors,
-  venue,
-  affiliations,
-  funding,
-  doi,
-  trialId,
-  pdfs,
-  tags,
-  metrics,
-  links,
-} = project.data;
+const { code, title, subtitle, summary, category, status, tags, metrics } = project.data;
 
 const statusClass =
   status === 'Active'
@@ -66,25 +49,7 @@ const statusClass =
 
         <h1 class="dossier-title">{title}</h1>
         <p class="dossier-subtitle">{subtitle}</p>
-        {venue && <p class="dossier-venue">{venue}</p>}
         <p class="dossier-summary">{summary}</p>
-
-        {
-          (pdfs.length > 0 || doi) && (
-            <div class="hero-doc-actions">
-              {pdfs.map((doc) => (
-                <a class="btn btn-accent" href={`./${doc.file}`} target="_blank" rel="noreferrer">
-                  {doc.label} &darr;
-                </a>
-              ))}
-              {doi && (
-                <a class="btn btn-outline" href={doi} target="_blank" rel="noreferrer">
-                  View Publisher DOI &rarr;
-                </a>
-              )}
-            </div>
-          )
-        }
 
         {
           metrics.length > 0 && (
@@ -104,11 +69,10 @@ const statusClass =
     <div class="container dossier-layout section-tight">
       <div class="dossier-main">
         <div class="attribution-note" role="note">
-          <strong class="mono">Team Capability Showcase:</strong> This work was completed and
-          published by members of the KLau Research team under the institutional affiliations
-          listed in the metadata{affiliations ? ` (${affiliations})` : ''}. It is presented here to
-          demonstrate team history and technical capability, not as a publication issued directly by{' '}
-          {SITE.name}.
+          <strong class="mono">Team Capability Showcase:</strong> This research was completed by
+          members of the KLau Research team during prior or affiliated academic and clinical
+          collaborations. It is summarized here to demonstrate team history and technical
+          capability, not as a publication issued directly by {SITE.name}.
         </div>
         <div class="dossier-content prose">
           <Content />
@@ -117,10 +81,10 @@ const statusClass =
 
       <aside class="dossier-sidebar">
         <div class="sidebar-card">
-          <h2 class="sidebar-title mono">Publication &amp; Attribution</h2>
+          <h2 class="sidebar-title mono">Project Overview</h2>
           <dl class="meta-list">
             <div>
-              <dt>Identifier</dt>
+              <dt>Reference</dt>
               <dd class="mono">{code}</dd>
             </div>
             <div>
@@ -131,42 +95,7 @@ const statusClass =
               <dt>Status</dt>
               <dd>{status}</dd>
             </div>
-            {
-              trialId && (
-                <div>
-                  <dt>Trial ID</dt>
-                  <dd class="mono">{trialId}</dd>
-                </div>
-              )
-            }
           </dl>
-
-          {
-            authors.length > 0 && (
-              <div class="sidebar-section">
-                <h3 class="sidebar-subtitle mono">Authors</h3>
-                <p class="sidebar-text">{authors.join(', ')}</p>
-              </div>
-            )
-          }
-
-          {
-            affiliations && (
-              <div class="sidebar-section">
-                <h3 class="sidebar-subtitle mono">Published Under / Affiliations</h3>
-                <p class="sidebar-text">{affiliations}</p>
-              </div>
-            )
-          }
-
-          {
-            funding && (
-              <div class="sidebar-section">
-                <h3 class="sidebar-subtitle mono">Prior Funding &amp; Sponsorship</h3>
-                <p class="sidebar-text">{funding}</p>
-              </div>
-            )
-          }
 
           {
             tags.length > 0 && (
@@ -176,36 +105,6 @@ const statusClass =
                   {tags.map((tag) => (
                     <span class="mono">{tag}</span>
                   ))}
-                </div>
-              </div>
-            )
-          }
-
-          {
-            (pdfs.length > 0 || (links && (links.paper || links.demo))) && (
-              <div class="sidebar-section">
-                <h3 class="sidebar-subtitle mono">Documents &amp; Links</h3>
-                <div class="artifact-links">
-                  {pdfs.map((doc) => (
-                    <a
-                      class="btn btn-accent"
-                      href={`./${doc.file}`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {doc.label}
-                    </a>
-                  ))}
-                  {links?.paper && (
-                    <a class="btn btn-outline" href={links.paper} target="_blank" rel="noreferrer">
-                      Publisher Article / DOI
-                    </a>
-                  )}
-                  {links?.demo && (
-                    <a class="btn btn-outline" href={links.demo} target="_blank" rel="noreferrer">
-                      Interactive Demo
-                    </a>
-                  )}
                 </div>
               </div>
             )
@@ -291,27 +190,13 @@ const statusClass =
     font-size: 1.18rem;
     font-weight: 500;
     color: var(--text-secondary);
-    margin-bottom: 0.6rem;
-  }
-
-  .dossier-venue {
-    font-size: 0.96rem;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.8rem;
   }
 
   .dossier-summary {
     max-width: 74ch;
     color: var(--text-muted);
     font-size: 1.02rem;
-  }
-
-  .hero-doc-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    margin-top: 1.5rem;
   }
 
   .metrics-strip {
@@ -346,7 +231,7 @@ const statusClass =
 
   .dossier-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 330px;
+    grid-template-columns: minmax(0, 1fr) 310px;
     gap: 3rem;
     align-items: start;
   }
@@ -417,12 +302,6 @@ const statusClass =
     margin-top: 1.35rem;
   }
 
-  .sidebar-text {
-    font-size: 0.88rem;
-    line-height: 1.55;
-    color: var(--text-secondary);
-  }
-
   .sidebar-tags {
     display: flex;
     flex-wrap: wrap;
@@ -435,12 +314,6 @@ const statusClass =
     color: var(--text-secondary);
     padding: 0.24rem 0.52rem;
     border-radius: 4px;
-  }
-
-  .artifact-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
   }
 
   .project-pager {

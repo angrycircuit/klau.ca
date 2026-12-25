@@ -7,8 +7,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { code, title, subtitle, summary, category, status, authors, venue, pdfs, tags } =
-  project.data;
+const { code, title, subtitle, summary, category, status, tags } = project.data;
 
 const statusClass =
   status === 'Active'
@@ -18,22 +17,12 @@ const statusClass =
       : status === 'Published'
         ? 'status-published'
         : 'status-grant';
-
-const authorSummary =
-  authors.length > 4 ? `${authors.slice(0, 3).join(', ')} et al.` : authors.join(', ');
 ---
 
 <article class="project-card" data-category={category} data-status={status}>
   <a class="card-link" href={withBase(`/projects/${project.id}/`)}>
     <div class="card-meta">
       <span class="project-code mono">{code}</span>
-      {
-        pdfs.length > 0 && (
-          <span class="pdf-chip mono">
-            {pdfs.length === 1 ? 'PDF' : `${pdfs.length} PDFs`}
-          </span>
-        )
-      }
       <span class:list={['status-badge', statusClass]}>{status}</span>
     </div>
 
@@ -41,8 +30,6 @@ const authorSummary =
       <p class="project-category mono">{category}</p>
       <h3 class="project-title">{title}</h3>
       <p class="project-subtitle">{subtitle}</p>
-      {venue && <p class="project-venue">{venue}</p>}
-      {authorSummary && <p class="project-authors">{authorSummary}</p>}
       <p class="project-summary">{summary}</p>
     </div>
 
@@ -51,7 +38,7 @@ const authorSummary =
         {tags.slice(0, 3).map((tag) => <span class="tag mono">{tag}</span>)}
       </div>
       <span class="read-more">
-        Read dossier <span aria-hidden="true">&rarr;</span>
+        Read summary <span aria-hidden="true">&rarr;</span>
       </span>
     </div>
   </a>
@@ -99,15 +86,6 @@ const authorSummary =
     margin-right: auto;
   }
 
-  .pdf-chip {
-    font-size: 0.68rem;
-    font-weight: 600;
-    color: var(--accent-strong);
-    background: var(--accent-soft);
-    padding: 0.16rem 0.45rem;
-    border-radius: 4px;
-  }
-
   .project-category {
     font-size: 0.73rem;
     text-transform: uppercase;
@@ -125,20 +103,7 @@ const authorSummary =
     font-size: 0.93rem;
     font-weight: 500;
     color: var(--text-secondary);
-    margin-bottom: 0.55rem;
-  }
-
-  .project-venue {
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 0.2rem;
-  }
-
-  .project-authors {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.65rem;
   }
 
   .project-summary {

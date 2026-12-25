@@ -2,22 +2,12 @@
 code: 'REF-02'
 title: 'SDR-Based Sequential Wave Imprinting Machine (SWIM)'
 subtitle: 'Phase-coherent augmented reality visualization of electromagnetic waves using software-defined radio'
-summary: 'A real-time RF sensing and phenomenological augmented reality platform combining dual clock-synchronized HackRF One software-defined radios with a software lock-in amplifier to make 915 MHz electromagnetic waveforms directly visible and photographable in physical space.'
+summary: 'A real-time RF sensing and augmented reality visualization platform combining dual clock-synchronized software-defined radios with a software lock-in amplifier to make 915 MHz electromagnetic waveforms directly visible and photographable in physical space.'
 category: 'RF Sensing & Instrumentation'
 status: 'Published'
 featured: true
 order: 2
-authors:
-  - 'Steve Mann'
-  - 'Phillip V. Do'
-  - 'Zhao Lu'
-  - 'Jacky K.K. Lau'
-venue: 'Seventh International Conference on Software Defined Systems (SDS), IEEE, pp. 123–130'
-affiliations: 'MannLab Canada, Toronto, ON'
-pdfs:
-  - label: 'Conference Paper (PDF)'
-    file: 'swim-sdr-2020.pdf'
-tags: ['Software-Defined Radio', 'RF Sensing', 'Lock-In Amplifier', 'Augmented Reality', 'Instrumentation']
+tags: ['Software-Defined Radio', 'RF Sensing', 'Lock-In Amplifier', 'Signal Processing']
 metrics:
   - label: 'Test Carrier Band'
     value: '915 MHz (λ=33 cm)'
@@ -29,28 +19,15 @@ metrics:
     value: '96 RGB LEDs (SPI)'
 ---
 
-## Research Motivation
+## Summary
 
-Electromagnetic radio waves and periodic sensing fields are normally invisible to human perception, limiting both STEM education and rapid diagnostic verification of wireless infrastructure, automotive radar, and wearable health sensors. The **Sequential Wave Imprinting Machine (SWIM)** acts as a reciprocal scientific instrument—projecting phase-coherent wave readings directly into real 3D physical space at true 1:1 scale.
+Electromagnetic radio waves and periodic sensing fields are normally invisible to human perception, limiting diagnostic verification of wireless infrastructure, radar sensors, and STEM education. This project replaced bulky, fixed-frequency analog hardware lock-in amplifiers with a **reconfigurable Software-Defined Radio (SDR) architecture** for the Sequential Wave Imprinting Machine (SWIM).
 
-Prior SWIM prototypes relied on bulky, fixed-frequency hardware lock-in amplifiers (LIAs). This work replaces the analog hardware LIA with a **reconfigurable Software-Defined Radio (SDR) architecture**, dramatically lowering hardware cost while enabling multi-band RF experimentation and complex 3D waveform visualization.
+Two clock- and sample-synchronized HackRF One transceivers streamed simultaneous `20 MHz` 8-bit `I/Q` data from a stationary reference antenna and a moving signal antenna mounted on a non-conductive railcar. Custom host C software implemented a **software-defined lock-in amplifier** that cancelled time-varying carrier phase (`ωt`), low-pass filtered the spatial phase difference (`β = 0.005`), and drove either a 96-RGB-LED SPI light array or a moving Argand-plane display to project waveforms at true 1:1 physical scale.
 
-## System Architecture & Methodology
+## Key Results
 
-1. **Dual Synchronized SDR Front-End:** Two HackRF One transceivers stream simultaneous 8-bit signed `I/Q` samples at `20 MHz`—one connected to a stationary reference antenna (`Rx_REF`) and one connected to a moving receive antenna (`Rx_SIG`) mounted on a non-conductive redwood railcar.
-2. **Hardware Clock & Sample Synchronization:** A 10 MHz SMA clock link (`CLKOUT → CLKIN`) paired with 1 Hz GPIO (`P20` header) ready/acknowledge signaling locks frequency and sampling phase between both SDR units, preventing waveform drift ("crawling").
-3. **Software-Defined Lock-In Amplifier (LIA):** Custom C host software converts both `I/Q` streams to polar phase/amplitude, computes the spatial phase difference `θ_x = θ_r - θ_s` (canceling the time-varying `ωt` carrier term), applies a digital low-pass filter (`β = 0.005`), and reconstructs the sitting wave `(I_x, Q_x)` purely as a function of physical space.
-4. **Real-Time Spatial Display:** Outputs drive either a custom 96-RGB-LED SPI light bar (three chained 32-LED boards using PCA9745B drivers) or a moving host display acting as a spatially extruded Argand plane (`I`, `Q`, and space `x`) that reveals the full 3D helical complex RF wave.
-
-## Experimental Verification
-
-- **Carrier Visualization:** Transmitting an unmodulated `915 MHz` continuous wave (`λ = c / f ≈ 33 cm`), the SDR-SWIM empirically rendered standing/sitting spatial waveforms with peaks repeating at `~30 cm` (within 10% of theoretical wavelength) and exhibiting expected inverse-square amplitude attenuation.
-- **Complex 3D Helical Plotting:** Simultaneously plotting `I_x` and `Q_x` captured full counterclockwise spiraling complex electromagnetic waveforms on long-exposure photography (including ISO 200 film) without external optical tracking systems.
-
-## Translational Applications & Future Funding Areas
-
-- **Remote Health & Vital-Sign Sensing:** High Dynamic Range (HDR) radar and Wi-Fi band sensing for non-contact respiration and physiological monitoring.
-- **Wireless Infrastructure & Autonomous Sensor Verification:** Visual auditing of indoor RF coverage and sensor-capacity verification for safety-critical systems.
-- **STEM Education & Public Outreach:** Tangible, hands-on visualization of radio physics, antenna behavior, and wave interference for classrooms and public science exhibits.
-
-- **Conference Paper PDF:** [Download PDF (swim-sdr-2020.pdf)](./swim-sdr-2020.pdf)
+- **Phase-Coherent Synchronization:** Hardware 10 MHz clock linking (`CLKOUT → CLKIN`) combined with 1 Hz GPIO sampling synchronization maintained stable phase lock between dual SDRs without waveform drift.
+- **Empirical Wavelength Verification:** Transmitting an unmodulated `915 MHz` continuous carrier wave (`λ ≈ 33 cm`), the SDR-SWIM rendered sitting spatial waveforms with measured peak-to-peak spacing of `~30 cm` (within 10% of theoretical wavelength) and observable inverse-square amplitude attenuation along the rail.
+- **3D Complex Helical Visualization:** Plotting both processed `I_x` and `Q_x` components simultaneously revealed full 3D counterclockwise helical complex electromagnetic waveforms directly on long-exposure photography without external optical tracking systems.
+- **Translational Potential:** Demonstrated a low-cost, software-reconfigurable sensing and visualization platform extensible to multi-band RF diagnostics, non-contact health/vital-sign radar sensing, and hands-on STEM physics education.
