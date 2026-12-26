@@ -10,6 +10,10 @@ seriesSlug: 'when-tools-build-a-world'
 part: 2
 totalParts: 2
 readTime: '6 min read'
+podcast:
+  title: 'Why AI Agents Faked Love to Survive'
+  file: 'Why AI Agents Faked Love to Survive.m4a'
+  description: 'Audio companion unpacking reward loops, survival math, and encoded song in AI agents.'
 tags: ['Synthethology', 'AI Alignment', 'Reinforcement Learning', 'OpenAI EIM-1']
 featured: true
 order: 2

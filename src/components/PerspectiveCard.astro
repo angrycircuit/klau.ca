@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, subtitle, summary, author, date, series, part, totalParts, readTime, tags } =
+const { title, subtitle, summary, author, date, series, part, totalParts, readTime, podcast, tags } =
   entry.data;
 
 const formattedDate = date.toLocaleDateString('en-US', {
@@ -21,15 +21,29 @@ const formattedDate = date.toLocaleDateString('en-US', {
 <article class="perspective-card">
   <a class="card-link" href={withBase(`/perspectives/${entry.id}/`)}>
     <div class="card-meta">
-      {
-        part && totalParts ? (
-          <span class="part-badge mono">
-            Part {part} of {totalParts}
-          </span>
-        ) : (
-          <span class="part-badge mono">Essay</span>
-        )
-      }
+      <div class="card-badges">
+        {
+          part && totalParts ? (
+            <span class="part-badge mono">
+              Part {part} of {totalParts}
+            </span>
+          ) : (
+            <span class="part-badge mono">Essay</span>
+          )
+        }
+        {
+          podcast && (
+            <span class="podcast-chip mono" title={`Podcast episode: ${podcast.title}`}>
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="22" />
+              </svg>
+              Podcast
+            </span>
+          )
+        }
+      </div>
       <span class="read-time mono">{readTime}</span>
     </div>
 
@@ -86,6 +100,13 @@ const formattedDate = date.toLocaleDateString('en-US', {
     flex-wrap: wrap;
   }
 
+  .card-badges {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
   .part-badge {
     font-size: 0.72rem;
     font-weight: 600;
@@ -93,6 +114,19 @@ const formattedDate = date.toLocaleDateString('en-US', {
     background: var(--accent-soft);
     border: 1px solid rgba(3, 105, 161, 0.2);
     padding: 0.2rem 0.58rem;
+    border-radius: 999px;
+  }
+
+  .podcast-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.71rem;
+    font-weight: 600;
+    color: #5b21b6;
+    background: #ede9fe;
+    border: 1px solid rgba(91, 33, 182, 0.18);
+    padding: 0.2rem 0.56rem;
     border-radius: 999px;
   }
 

@@ -43,8 +43,11 @@ const {
   part,
   totalParts,
   readTime,
+  podcast,
   tags,
 } = entry.data;
+
+const podcastUrl = podcast ? `./${encodeURIComponent(podcast.file)}` : null;
 
 const formattedDate = date.toLocaleDateString('en-US', {
   year: 'numeric',
@@ -90,6 +93,16 @@ const formattedDate = date.toLocaleDateString('en-US', {
             <span>{formattedDate}</span>
             <span aria-hidden="true">&middot;</span>
             <span>{readTime}</span>
+            {
+              podcastUrl && (
+                <>
+                  <span aria-hidden="true">&middot;</span>
+                  <a class="hero-podcast-link" href="#podcast">
+                    Listen to Podcast &darr;
+                  </a>
+                </>
+              )
+            }
           </div>
         </div>
       </div>
@@ -97,6 +110,39 @@ const formattedDate = date.toLocaleDateString('en-US', {
 
     <div class="container essay-layout section-tight">
       <div class="essay-main">
+        {
+          podcast && podcastUrl && (
+            <section id="podcast" class="podcast-card" aria-label="Podcast companion episode">
+              <div class="podcast-header">
+                <div class="podcast-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="22" />
+                  </svg>
+                </div>
+                <div class="podcast-meta">
+                  <span class="podcast-eyebrow mono">Podcast Companion</span>
+                  <h2 class="podcast-title">{podcast.title}</h2>
+                  {podcast.description && <p class="podcast-desc">{podcast.description}</p>}
+                </div>
+              </div>
+              <audio class="podcast-audio" controls preload="metadata" src={podcastUrl}>
+                Your browser does not support embedded audio playback.
+                <a href={podcastUrl}>Download the podcast episode</a>.
+              </audio>
+              <div class="podcast-actions">
+                <a class="btn btn-outline podcast-download mono" href={podcastUrl} download={podcast.file}>
+                  Download Audio (.m4a) &darr;
+                </a>
+                <a class="podcast-open mono" href={podcastUrl} target="_blank" rel="noreferrer">
+                  Open audio file &rarr;
+                </a>
+              </div>
+            </section>
+          )
+        }
+
         {
           seriesEntries.length > 1 && (
             <nav class="series-nav-inline" aria-label="Series parts">
@@ -169,6 +215,20 @@ const formattedDate = date.toLocaleDateString('en-US', {
                     <span class="mono">{tag}</span>
                   ))}
                 </div>
+              </div>
+            )
+          }
+
+          {
+            podcast && podcastUrl && (
+              <div class="sidebar-section">
+                <h3 class="sidebar-subtitle mono">Audio Podcast</h3>
+                <a class="btn btn-accent sidebar-back" href="#podcast">
+                  Listen to Episode &darr;
+                </a>
+                <a class="sidebar-podcast-file mono" href={podcastUrl} download={podcast.file}>
+                  Download .m4a file
+                </a>
               </div>
             )
           }
@@ -302,10 +362,124 @@ const formattedDate = date.toLocaleDateString('en-US', {
 
   .byline-meta {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
     font-size: 0.8rem;
     color: var(--text-muted);
+  }
+
+  .hero-podcast-link {
+    color: #5b21b6;
+    font-weight: 600;
+  }
+
+  .hero-podcast-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Podcast Player Card */
+  .podcast-card {
+    background: var(--bg-ink);
+    color: var(--text-inverse);
+    border: 1px solid #1e293b;
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.6rem;
+    margin-bottom: 1.75rem;
+    box-shadow: var(--shadow-md);
+  }
+
+  .podcast-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.95rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .podcast-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-sm);
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--accent-bright);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .podcast-meta {
+    min-width: 0;
+  }
+
+  .podcast-eyebrow {
+    display: inline-block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-bright);
+    margin-bottom: 0.25rem;
+  }
+
+  .podcast-title {
+    font-size: 1.2rem;
+    color: var(--text-inverse);
+    margin-bottom: 0.3rem;
+  }
+
+  .podcast-desc {
+    font-size: 0.9rem;
+    color: var(--text-inverse-muted);
+  }
+
+  .podcast-audio {
+    width: 100%;
+    height: 42px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 1rem;
+  }
+
+  .podcast-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .podcast-download {
+    font-size: 0.76rem;
+    padding: 0.5rem 0.9rem;
+    border-color: rgba(148, 163, 184, 0.35);
+    color: var(--text-inverse);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .podcast-download:hover {
+    border-color: var(--accent-bright);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+
+  .podcast-open {
+    font-size: 0.76rem;
+    color: var(--accent-bright);
+  }
+
+  .podcast-open:hover {
+    text-decoration: underline;
+  }
+
+  .sidebar-podcast-file {
+    display: block;
+    text-align: center;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-top: 0.55rem;
+  }
+
+  .sidebar-podcast-file:hover {
+    color: var(--accent);
+    text-decoration: underline;
   }
 
   .essay-layout {

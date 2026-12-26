@@ -44,6 +44,13 @@ const perspectives = defineCollection({
     part: z.number().optional(),
     totalParts: z.number().optional(),
     readTime: z.string(),
+    podcast: z
+      .object({
+        title: z.string(),
+        file: z.string(),
+        description: z.string().optional(),
+      })
+      .optional(),
     tags: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
     order: z.number().default(99),

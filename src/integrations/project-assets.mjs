@@ -19,6 +19,13 @@ const MIME_TYPES = {
   '.gz': 'application/gzip',
   '.mp4': 'video/mp4',
   '.webm': 'video/webm',
+  '.mp3': 'audio/mpeg',
+  '.m4a': 'audio/mp4',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
+  '.opus': 'audio/ogg',
+  '.aac': 'audio/aac',
+  '.flac': 'audio/flac',
   '.stl': 'model/stl',
   '.step': 'application/step',
   '.stp': 'application/step',
@@ -49,10 +56,16 @@ function copyProjectAssets(srcDir, destDir) {
 
 /**
  * Astro integration that serves (in dev) and copies (on build) co-located
- * non-Markdown files from `src/content/projects/<slug>/` to `/projects/<slug>/`,
- * so every project's Markdown, images, PDFs, datasets, and attachments can live
- * inside a single project folder.
+ * non-Markdown files from `src/content/projects/<slug>/` to `/projects/<slug>/`
+ * and from `src/content/perspectives/<slug>/` to `/perspectives/<slug>/`,
+ * so every project or essay's Markdown, images, PDFs, audio podcasts, and
+ * attachments can live inside a single folder.
  */
+const CONTENT_MOUNTS = [
+  { src: 'src/content/projects', urlSegment: 'projects' },
+  { src: 'src/content/perspectives', urlSegment: 'perspectives' },
+];
+
 export default function projectAssets() {
   let rootDir = process.cwd();
   let basePath = '/';
@@ -66,9 +79,11 @@ export default function projectAssets() {
       },
 
       'astro:server:setup': ({ server }) => {
-        const projectsRoot = path.resolve(rootDir, 'src/content/projects');
         const normalizedBase = basePath.endsWith('/') ? basePath : `${basePath}/`;
-        const prefix = `${normalizedBase}projects/`;
+        const mounts = CONTENT_MOUNTS.map((mount) => ({
+          root: path.resolve(rootDir, mount.src),
+          prefix: `${normalizedBase}${mount.urlSegment}/`,
+        }));
 
         server.middlewares.use((req, res, next) => {
           if (!req.url || (req.method !== 'GET' && req.method !== 'HEAD')) {
@@ -76,13 +91,14 @@ export default function projectAssets() {
           }
 
           const rawPathname = req.url.split('?')[0];
-          if (!rawPathname.startsWith(prefix)) {
+          const activeMount = mounts.find((m) => rawPathname.startsWith(m.prefix));
+          if (!activeMount) {
             return next();
           }
 
           let relPath;
           try {
-            relPath = decodeURIComponent(rawPathname.slice(prefix.length));
+            relPath = decodeURIComponent(rawPathname.slice(activeMount.prefix.length));
           } catch {
             return next();
           }
@@ -91,8 +107,8 @@ export default function projectAssets() {
             return next();
           }
 
-          const candidate = path.resolve(projectsRoot, relPath);
-          if (!candidate.startsWith(`${projectsRoot}${path.sep}`)) {
+          const candidate = path.resolve(activeMount.root, relPath);
+          if (!candidate.startsWith(`${activeMount.root}${path.sep}`)) {
             return next();
           }
 
@@ -101,20 +117,55 @@ export default function projectAssets() {
             return next();
           }
 
-          if (!fs.existsSync(candidate) || !fs.statSync(candidate).isFile()) {
+          if (!fs.existsSync(candidate)) {
+            return next();
+          }
+
+          const stat = fs.statSync(candidate);
+          if (!stat.isFile()) {
             return next();
           }
 
           const ext = path.extname(basename).toLowerCase();
-          res.setHeader('Content-Type', MIME_TYPES[ext] || 'application/octet-stream');
+          const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+          res.setHeader('Content-Type', contentType);
+          res.setHeader('Accept-Ranges', 'bytes');
+
+          const range = req.headers.range;
+          if (range) {
+            const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+            if (!match) {
+              res.statusCode = 416;
+              res.setHeader('Content-Range', `bytes */${stat.size}`);
+              return res.end();
+            }
+            const start = match[1] ? Number(match[1]) : 0;
+            const end = match[2] ? Math.min(Number(match[2]), stat.size - 1) : stat.size - 1;
+            if (start >= stat.size || start > end) {
+              res.statusCode = 416;
+              res.setHeader('Content-Range', `bytes */${stat.size}`);
+              return res.end();
+            }
+            res.statusCode = 206;
+            res.setHeader('Content-Range', `bytes ${start}-${end}/${stat.size}`);
+            res.setHeader('Content-Length', String(end - start + 1));
+            if (req.method === 'HEAD') return res.end();
+            return fs.createReadStream(candidate, { start, end }).pipe(res);
+          }
+
+          res.setHeader('Content-Length', String(stat.size));
+          if (req.method === 'HEAD') return res.end();
           fs.createReadStream(candidate).pipe(res);
         });
       },
 
       'astro:build:done': ({ dir }) => {
-        const projectsRoot = path.resolve(rootDir, 'src/content/projects');
-        const distProjectsDir = path.resolve(fileURLToPath(dir), 'projects');
-        copyProjectAssets(projectsRoot, distProjectsDir);
+        const distRoot = fileURLToPath(dir);
+        for (const mount of CONTENT_MOUNTS) {
+          const srcRoot = path.resolve(rootDir, mount.src);
+          const destDir = path.resolve(distRoot, mount.urlSegment);
+          copyProjectAssets(srcRoot, destDir);
+        }
       },
     },
   };

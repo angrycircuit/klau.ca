@@ -10,6 +10,10 @@ seriesSlug: 'when-tools-build-a-world'
 part: 1
 totalParts: 2
 readTime: '7 min read'
+podcast:
+  title: 'Seventeen AI Agents Married Each Other'
+  file: 'Seventeen AI Agents Married Each Other.m4a'
+  description: 'Audio companion exploring what 17 EIM-1 agents built when left to collaborate.'
 tags: ['Synthethology', 'Multi-Agent Systems', 'AI Behavior', 'OpenAI EIM-1']
 featured: true
 order: 1
