@@ -1,0 +1,176 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { withBase } from '../utils/url';
+
+interface Props {
+  entry: CollectionEntry<'perspectives'>;
+}
+
+const { entry } = Astro.props;
+const { title, subtitle, summary, author, date, series, part, totalParts, readTime, tags } =
+  entry.data;
+
+const formattedDate = date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<article class="perspective-card">
+  <a class="card-link" href={withBase(`/perspectives/${entry.id}/`)}>
+    <div class="card-meta">
+      {
+        part && totalParts ? (
+          <span class="part-badge mono">
+            Part {part} of {totalParts}
+          </span>
+        ) : (
+          <span class="part-badge mono">Essay</span>
+        )
+      }
+      <span class="read-time mono">{readTime}</span>
+    </div>
+
+    <div class="card-body">
+      {series && <p class="card-series mono">{series}</p>}
+      <h3 class="card-title">{title}</h3>
+      <p class="card-subtitle">{subtitle}</p>
+      <p class="card-byline mono">
+        By <strong>{author}</strong> &middot; {formattedDate}
+      </p>
+      <p class="card-summary">{summary}</p>
+    </div>
+
+    <div class="card-footer">
+      <div class="tag-list">
+        {tags.slice(0, 3).map((tag) => <span class="tag mono">{tag}</span>)}
+      </div>
+      <span class="read-more">
+        Read essay <span aria-hidden="true">&rarr;</span>
+      </span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .perspective-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    display: flex;
+  }
+
+  .perspective-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .card-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.65rem;
+    gap: 1.1rem;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .part-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    border: 1px solid rgba(3, 105, 161, 0.2);
+    padding: 0.2rem 0.58rem;
+    border-radius: 999px;
+  }
+
+  .read-time {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+  }
+
+  .card-series {
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+  }
+
+  .card-title {
+    font-size: 1.32rem;
+    line-height: 1.22;
+    margin-bottom: 0.45rem;
+  }
+
+  .card-subtitle {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.65rem;
+  }
+
+  .card-byline {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .card-byline strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .card-summary {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.62;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .tag {
+    font-size: 0.71rem;
+    color: var(--text-secondary);
+    background: var(--bg-subtle);
+    padding: 0.18rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .read-more {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .perspective-card:hover .read-more {
+    color: var(--accent-strong);
+  }
+</style>

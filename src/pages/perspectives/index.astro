@@ -1,0 +1,170 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PerspectiveCard from '../../components/PerspectiveCard.astro';
+import { SITE } from '../../data/site';
+
+const entries = (await getCollection('perspectives')).sort((a, b) => a.data.order - b.data.order);
+
+const seriesMap = new Map<string, typeof entries>();
+const standalone: typeof entries = [];
+
+for (const entry of entries) {
+  if (entry.data.series) {
+    const existing = seriesMap.get(entry.data.series) ?? [];
+    existing.push(entry);
+    seriesMap.set(entry.data.series, existing);
+  } else {
+    standalone.push(entry);
+  }
+}
+
+const seriesGroups = Array.from(seriesMap.entries()).map(([name, items]) => ({
+  name,
+  items: items.sort((a, b) => (a.data.part ?? a.data.order) - (b.data.part ?? b.data.order)),
+  author: items[0].data.author,
+  date: items[0].data.date,
+}));
+---
+
+<BaseLayout
+  title={`Perspectives — ${SITE.name}`}
+  description={`Perspectives: contemporary thoughts and viewpoints from members of ${SITE.name}.`}
+>
+  <section class="page-hero grid-surface">
+    <div class="container">
+      <span class="eyebrow">Opinion &amp; Commentary</span>
+      <h1 class="page-title">Perspectives</h1>
+      <p class="page-lead">
+        Contemporary thoughts and viewpoints from our team—exploring emerging developments in
+        science, artificial intelligence, engineering, and society.
+      </p>
+      <p class="editorial-note mono">
+        Essays published under Perspectives reflect the individual views of their authors and are
+        distinct from peer-reviewed research publications.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      {
+        seriesGroups.map((group) => (
+          <div class="series-block">
+            <div class="series-header">
+              <div>
+                <span class="series-label mono">
+                  {group.items.length}-Part Series &middot; By {group.author}
+                </span>
+                <h2 class="series-title">{group.name}</h2>
+              </div>
+              <span class="series-count mono">
+                {group.date.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  timeZone: 'UTC',
+                })}
+              </span>
+            </div>
+
+            <div class="cards-grid">
+              {group.items.map((entry) => (
+                <PerspectiveCard entry={entry} />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+
+      {
+        standalone.length > 0 && (
+          <div class="series-block">
+            <div class="series-header">
+              <h2 class="series-title">Standalone Essays</h2>
+            </div>
+            <div class="cards-grid">
+              {standalone.map((entry) => (
+                <PerspectiveCard entry={entry} />
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-block: 4.25rem 3.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-title {
+    font-size: clamp(2.1rem, 4vw, 3.15rem);
+    margin-top: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .page-lead {
+    max-width: 64ch;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.25rem;
+  }
+
+  .editorial-note {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    display: inline-block;
+    padding: 0.48rem 0.85rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .series-block + .series-block {
+    margin-top: 3.5rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .series-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .series-label {
+    display: inline-block;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .series-title {
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  }
+
+  .series-count {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 820px) {
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

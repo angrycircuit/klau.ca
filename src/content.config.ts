@@ -30,4 +30,24 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+const perspectives = defineCollection({
+  loader: glob({ pattern: '**/index.md', base: './src/content/perspectives' }),
+  schema: z.object({
+    title: z.string(),
+    subtitle: z.string(),
+    summary: z.string(),
+    author: z.string(),
+    authorRole: z.string().default('Contributor, KLau Research'),
+    date: z.coerce.date(),
+    series: z.string().optional(),
+    seriesSlug: z.string().optional(),
+    part: z.number().optional(),
+    totalParts: z.number().optional(),
+    readTime: z.string(),
+    tags: z.array(z.string()).default([]),
+    featured: z.boolean().default(false),
+    order: z.number().default(99),
+  }),
+});
+
+export const collections = { projects, perspectives };

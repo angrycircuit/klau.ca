@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import PerspectiveCard from '../components/PerspectiveCard.astro';
 import {
   SITE,
   RESEARCH_PILLARS,
@@ -14,6 +15,11 @@ const allProjects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const featuredProjects = allProjects.filter((p) => p.data.featured);
+
+const allPerspectives = (await getCollection('perspectives')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featuredPerspectives = allPerspectives.filter((p) => p.data.featured).slice(0, 2);
 ---
 
 <BaseLayout title={`${SITE.name} — Applied STEM Research & Engineering`}>
@@ -194,6 +200,35 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
       </div>
     </div>
   </section>
+
+  <!-- Latest Perspectives -->
+  {
+    featuredPerspectives.length > 0 && (
+      <section class="section perspectives-band">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Perspectives</span>
+              <h2 class="section-title">Contemporary thoughts &amp; viewpoints</h2>
+              <p class="section-lead">
+                Opinion pieces and commentary from members of our team exploring emerging
+                developments in science, AI, engineering, and society.
+              </p>
+            </div>
+            <a class="btn btn-outline" href={withBase('/perspectives/')}>
+              All Perspectives ({allPerspectives.length}) <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <div class="perspectives-grid">
+            {featuredPerspectives.map((entry) => (
+              <PerspectiveCard entry={entry} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <!-- Contact / Grant Partnership CTA -->
   <section id="contact" class="section">
@@ -527,6 +562,18 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
     font-size: 0.95rem;
   }
 
+  /* Latest Perspectives */
+  .perspectives-band {
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .perspectives-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
   /* Contact CTA */
   .cta-panel {
     background: var(--bg-elevated);
@@ -553,7 +600,8 @@ const featuredProjects = allProjects.filter((p) => p.data.featured);
     }
 
     .projects-grid,
-    .grant-grid {
+    .grant-grid,
+    .perspectives-grid {
       grid-template-columns: 1fr;
     }
   }

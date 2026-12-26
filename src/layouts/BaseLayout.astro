@@ -82,9 +82,11 @@ const year = new Date().getFullYear();
               const isActive =
                 link.href === '/projects/' && currentPath.includes('/projects')
                   ? true
-                  : link.href === '/funding/' && currentPath.includes('/funding')
+                  : link.href === '/perspectives/' && currentPath.includes('/perspectives')
                     ? true
-                    : link.href === '/about/' && currentPath.includes('/about');
+                    : link.href === '/funding/' && currentPath.includes('/funding')
+                      ? true
+                      : link.href === '/about/' && currentPath.includes('/about');
               return (
                 <a class:list={['nav-link', { active: isActive }]} href={resolvedHref}>
                   {link.label}
@@ -131,6 +133,7 @@ const year = new Date().getFullYear();
           <ul>
             <li><a href={withBase('/')}>Home</a></li>
             <li><a href={withBase('/projects/')}>Team Projects &amp; Track Record</a></li>
+            <li><a href={withBase('/perspectives/')}>Perspectives</a></li>
             <li><a href={withBase('/funding/')}>Funding &amp; Grant Partnerships</a></li>
             <li><a href={withBase('/about/')}>About &amp; Governance</a></li>
           </ul>
@@ -210,11 +213,11 @@ const year = new Date().getFullYear();
   .site-nav {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.15rem;
   }
 
   .nav-link {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 500;
     color: var(--text-secondary);
     transition: color 0.15s ease;
@@ -328,7 +331,7 @@ const year = new Date().getFullYear();
     font-size: 0.76rem;
   }
 
-  @media (max-width: 920px) {
+  @media (max-width: 1040px) {
     .menu-toggle {
       display: flex;
     }

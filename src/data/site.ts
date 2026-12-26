@@ -15,6 +15,7 @@ export const SITE = {
 export const NAV_LINKS = [
   { label: 'Research', href: '/#research' },
   { label: 'Team Projects', href: '/projects/' },
+  { label: 'Perspectives', href: '/perspectives/' },
   { label: 'Funding & Grants', href: '/funding/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/#contact' },
