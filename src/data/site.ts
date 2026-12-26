@@ -1,12 +1,13 @@
 export const SITE = {
-  name: 'KLau Research Inc.',
+  name: 'KLau Research',
+  legalName: 'KLau Research Inc.',
   shortName: 'KLau Research',
   legalStatus: 'Not-for-Profit Research Corporation',
   tagline: 'Applied STEM Research & Engineering',
   mission:
-    'KLau Research is an independent research organization dedicated to STEM research and technology development across artificial intelligence, computing systems, radio frequency (RF) and software-defined radio (SDR) instrumentation, precision mechatronics, and healthcare technology—alongside inquiry into AI philosophy, AI sociology, AI ethics, and thought-provoking perspectives on contemporary issues. Working with academic and community partners, we pursue rigorous investigation, open knowledge mobilization, and researcher training.',
+    'KLau Research is an independent research organization dedicated to STEM research and technology development across artificial intelligence, computing systems, radio frequency (RF) and software-defined radio (SDR) instrumentation, precision mechatronics, and healthcare technology. Alongside our technical work, our Perspectives section features commentary, essays, conceptual analysis, and exploratory viewpoints on AI philosophy, AI sociology, AI ethics, and contemporary issues. Working with academic and community partners, we pursue rigorous investigation, open knowledge mobilization, and researcher training.',
   description:
-    'KLau Research advances STEM research in artificial intelligence, computing systems, RF/SDR instrumentation, precision mechatronics, and healthcare technology—along with AI philosophy, AI sociology, AI ethics, and commentary on contemporary issues.',
+    'KLau Research advances STEM research in artificial intelligence, computing systems, RF/SDR instrumentation, precision mechatronics, and healthcare technology—alongside Perspectives for commentary, essays, conceptual analysis, and exploratory viewpoints on AI philosophy, AI sociology, and AI ethics.',
   domain: 'klau.ca',
   email: 'research@klau.ca',
   location: 'Ontario, Canada',
@@ -16,9 +17,53 @@ export const NAV_LINKS = [
   { label: 'Research', href: '/#research' },
   { label: 'Team Projects', href: '/projects/' },
   { label: 'Perspectives', href: '/perspectives/' },
+  { label: 'Team', href: '/team/' },
   { label: 'Funding & Grants', href: '/funding/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/#contact' },
+] as const;
+
+export interface TeamMember {
+  slug: string;
+  name: string;
+  role: string;
+  avatar: string;
+  bio: string;
+  focus: readonly string[];
+  openToCollaborate?: boolean;
+  perspectivesAuthor?: string;
+}
+
+export const TEAM_MEMBERS: readonly TeamMember[] = [
+  {
+    slug: 'angrypi',
+    name: 'angrypi',
+    role: 'Researcher & Contributor',
+    avatar: '/team/angrypi.jpg',
+    bio: 'Conducts STEM research at KLau Research and contributes opinion pieces to Perspectives. Open to reaching out for research collaborations, technical partnerships, and interdisciplinary projects.',
+    focus: [
+      'Applied STEM Research',
+      'AI & Computing Systems',
+      'RF / SDR & Instrumentation',
+      'Perspectives Contributor',
+    ],
+    openToCollaborate: true,
+    perspectivesAuthor: 'angrypi',
+  },
+  {
+    slug: 'miffyberry',
+    name: 'miffyberry',
+    role: 'Think Tank & Perspectives Contributor',
+    avatar: '/team/miffyberry.jpg',
+    bio: 'Writes commentary, essays, perspectives, conceptual analysis, and exploratory viewpoints examining AI philosophy, AI sociology, AI ethics, emerging science, and contemporary issues—operating as an idea-generating think tank.',
+    focus: [
+      'AI Philosophy & Ethics',
+      'AI Sociology & Synthethology',
+      'Conceptual Analysis',
+      'Exploratory Viewpoints',
+    ],
+    perspectivesAuthor: 'miffyberry',
+  },
 ] as const;
 
 export const TRACK_RECORD_INSTITUTIONS = [
@@ -39,7 +84,7 @@ export const RESEARCH_PILLARS = [
     code: '02',
     title: 'AI Philosophy, Sociology & Ethics',
     summary:
-      'Critical inquiry into machine behavior, synthethology, human-AI relationships, alignment, and thought-provoking perspectives on the contemporary issues shaping technology and society.',
+      'Commentary, essays, conceptual analysis, and exploratory viewpoints on machine behavior, synthethology, human-AI relationships, alignment, and contemporary issues shaping technology and society.',
     tags: ['AI Philosophy', 'AI Sociology', 'AI Ethics'],
   },
   {
@@ -103,11 +148,11 @@ export const FUNDING_PATHWAYS = [
     title: 'AI Ethics, Society & Public Discourse',
     agencies: 'Philanthropic Foundations, Think Tanks & STEM Education Grants',
     summary:
-      'Research essays, audio podcasts, public-facing inquiry into AI philosophy, sociology, and ethics, and tangible visualization tools that make emerging technologies accessible to students and the public.',
+      'Public-facing commentary, essays, conceptual analysis, and exploratory viewpoints on AI philosophy, sociology, and ethics—alongside audio podcasts and tangible visualization tools that make emerging technologies accessible to students and the public.',
     deliverables: [
-      'Long-form Perspectives essays and companion podcast episodes',
+      'Perspectives essays, conceptual analyses, and companion podcast episodes',
       'Open-source educational modules and demonstration apparatus',
-      'Public workshops, dialogues, and interdisciplinary commentary',
+      'Public workshops, dialogues, and exploratory viewpoints',
     ],
   },
 ] as const;
@@ -115,7 +160,7 @@ export const FUNDING_PATHWAYS = [
 export const GOVERNANCE_COMMITMENTS = [
   {
     title: 'Independent Research Governance',
-    body: 'Operates as a non-share-capital not-for-profit corporation with dedicated financial stewardship ensuring grant funds support direct research personnel, instrumentation, ethics compliance, and dissemination.',
+    body: 'KLau Research Inc. operates as a non-share-capital not-for-profit corporation with dedicated financial stewardship ensuring grant funds support direct research personnel, instrumentation, ethics compliance, and dissemination.',
   },
   {
     title: 'Ethics, Integrity & Open Science',

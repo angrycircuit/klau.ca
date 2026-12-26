@@ -1,4 +1,4 @@
-# KLau Research Inc. (`klau.ca`)
+# KLau Research (`klau.ca`)
 
 Static science & technology research website built with [Astro](https://astro.build) and configured for automated deployment to **GitHub Pages** (`https://github.com/angrycircuit/klau.ca`) with DNS managed on **Cloudflare**.
 
@@ -28,7 +28,7 @@ Static science & technology research website built with [Astro](https://astro.bu
     ├── pages/
     │   ├── index.astro           # Landing page (STEM research & grant overview)
     │   ├── funding.astro         # Grant pathways, governance & partner readiness
-    │   ├── about.astro           # About KLau Research Inc. & capabilities
+    │   ├── about.astro           # About KLau Research & capabilities
     │   ├── 404.astro             # Custom 404 page
     │   └── projects/
     │       ├── index.astro       # Filterable projects & publications archive

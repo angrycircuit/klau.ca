@@ -1,12 +1,12 @@
 ---
-code: 'REF-02'
+code: 'REF-01'
 title: 'SDR-Based Sequential Wave Imprinting Machine (SWIM)'
 subtitle: 'Phase-coherent augmented reality visualization of electromagnetic waves using software-defined radio'
 summary: 'A real-time RF sensing and augmented reality visualization platform combining dual clock-synchronized software-defined radios with a software lock-in amplifier to make 915 MHz electromagnetic waveforms directly visible and photographable in physical space.'
 category: 'RF Sensing & Instrumentation'
 status: 'Published'
 featured: true
-order: 2
+order: 1
 tags: ['Software-Defined Radio', 'RF Sensing', 'Lock-In Amplifier', 'Signal Processing']
 metrics:
   - label: 'Test Carrier Band'

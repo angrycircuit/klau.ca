@@ -16,10 +16,18 @@ const allProjects = (await getCollection('projects')).sort(
 );
 const featuredProjects = allProjects.filter((p) => p.data.featured);
 
-const allPerspectives = (await getCollection('perspectives')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const featuredPerspectives = allPerspectives.filter((p) => p.data.featured).slice(0, 2);
+const allPerspectives = (await getCollection('perspectives')).sort((a, b) => {
+  const dateDiff = b.data.date.getTime() - a.data.date.getTime();
+  return dateDiff !== 0 ? dateDiff : a.data.order - b.data.order;
+});
+const latestPerspectives = allPerspectives.slice(0, 2);
+const newestPerspective = allPerspectives[0] ?? null;
+const rawNewestTitle = newestPerspective?.data.title ?? '';
+const newestLabel = rawNewestTitle.includes(':')
+  ? rawNewestTitle.split(':')[0].trim()
+  : rawNewestTitle.length > 32
+    ? `${rawNewestTitle.slice(0, 31).trimEnd()}…`
+    : rawNewestTitle;
 ---
 
 <BaseLayout title={`${SITE.name} — Applied STEM Research & Engineering`}>
@@ -37,7 +45,7 @@ const featuredPerspectives = allPerspectives.filter((p) => p.data.featured).slic
         <p class="hero-lead">{SITE.mission}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={withBase('/perspectives/')}>
-            Read Perspectives &amp; Podcasts
+            Read Latest Perspectives
             <span aria-hidden="true">&rarr;</span>
           </a>
           <a class="btn btn-outline" href={withBase('/funding/')}>
@@ -51,8 +59,20 @@ const featuredPerspectives = allPerspectives.filter((p) => p.data.featured).slic
             <dd>STEM &amp; AI Inquiry</dd>
           </div>
           <div>
-            <dt class="mono">Featured Series</dt>
-            <dd>{allPerspectives.length} Essays + Podcasts</dd>
+            <dt class="mono">Latest Perspectives Post</dt>
+            <dd>
+              {newestPerspective ? (
+                <a
+                  class="hero-stat-link"
+                  href={withBase(`/perspectives/${newestPerspective.id}/`)}
+                  title={rawNewestTitle}
+                >
+                  {newestLabel} &rarr;
+                </a>
+              ) : (
+                'Coming Soon'
+              )}
+            </dd>
           </div>
           <div>
             <dt class="mono">Capabilities</dt>
@@ -77,8 +97,8 @@ const featuredPerspectives = allPerspectives.filter((p) => p.data.featured).slic
               <dd>AI &amp; Computing &middot; RF/SDR &middot; Healthcare Technology</dd>
             </div>
             <div>
-              <dt class="mono">Thought &amp; Inquiry</dt>
-              <dd>AI Philosophy, AI Sociology, AI Ethics &amp; Contemporary Issues</dd>
+              <dt class="mono">Perspectives</dt>
+              <dd>Commentary, Essays, Conceptual Analysis &amp; Exploratory Viewpoints</dd>
             </div>
             <div>
               <dt class="mono">Dissemination</dt>
@@ -113,17 +133,19 @@ const featuredPerspectives = allPerspectives.filter((p) => p.data.featured).slic
 
   <!-- Featured Perspectives -->
   {
-    featuredPerspectives.length > 0 && (
+    latestPerspectives.length > 0 && newestPerspective && (
       <section class="section perspectives-featured">
         <div class="container">
           <div class="section-head">
             <div>
-              <span class="eyebrow">Featured Perspectives &amp; Podcasts</span>
-              <h2 class="section-title">When Tools Build a World: OpenAI’s EIM-1 Wedding</h2>
+              <span class="eyebrow">Latest from Perspectives</span>
+              <h2 class="section-title">
+                {newestPerspective.data.series || newestPerspective.data.title}
+              </h2>
               <p class="section-lead">
-                New two-part essay series and companion podcast episodes by{' '}
-                <strong>miffyberry</strong>—contemporary thoughts on AI philosophy, sociology,
-                ethics, and machine behavior.
+                New from <strong>{newestPerspective.data.author}</strong>—commentary, essays,
+                conceptual analysis, and exploratory viewpoints on AI philosophy, sociology,
+                ethics, and contemporary issues.
               </p>
             </div>
             <a class="btn btn-outline" href={withBase('/perspectives/')}>
@@ -132,7 +154,7 @@ const featuredPerspectives = allPerspectives.filter((p) => p.data.featured).slic
           </div>
 
           <div class="perspectives-grid">
-            {featuredPerspectives.map((entry) => (
+            {latestPerspectives.map((entry) => (
               <PerspectiveCard entry={entry} />
             ))}
           </div>
@@ -337,6 +359,17 @@ const featuredPerspectives = allPerspectives.filter((p) => p.data.featured).slic
     font-size: 1.02rem;
     font-weight: 600;
     color: var(--text);
+  }
+
+  .hero-stat-link {
+    color: var(--accent);
+    transition: color 0.15s ease;
+  }
+
+  .hero-stat-link:hover {
+    color: var(--accent-strong);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .profile-card {

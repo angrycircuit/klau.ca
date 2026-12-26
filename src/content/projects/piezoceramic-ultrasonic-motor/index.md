@@ -1,12 +1,12 @@
 ---
-code: 'REF-03'
+code: 'REF-02'
 title: 'Piezoceramic Ultrasonic Motors for Precision Meso-Machining'
 subtitle: 'Modular linear/curvilinear actuator architectures and segmented-electrode E(3,1) trajectory control'
 summary: 'Actuator architecture study and finite element validation of modular linear/curvilinear piezoceramic drives and a segmented-electrode plate-type ultrasonic motor designed to deliver 80 N thrust, high feed speed, and sub-micron positioning accuracy.'
 category: 'Precision Mechatronics & Actuators'
 status: 'Published'
 featured: true
-order: 3
+order: 2
 tags: ['Piezoceramic Actuators', 'Ultrasonic Motor', 'FEA', 'Precision Motion']
 metrics:
   - label: 'Max Linear Speed (FEA)'

@@ -84,9 +84,11 @@ const year = new Date().getFullYear();
                   ? true
                   : link.href === '/perspectives/' && currentPath.includes('/perspectives')
                     ? true
-                    : link.href === '/funding/' && currentPath.includes('/funding')
+                    : link.href === '/team/' && currentPath.includes('/team')
                       ? true
-                      : link.href === '/about/' && currentPath.includes('/about');
+                      : link.href === '/funding/' && currentPath.includes('/funding')
+                        ? true
+                        : link.href === '/about/' && currentPath.includes('/about');
               return (
                 <a class:list={['nav-link', { active: isActive }]} href={resolvedHref}>
                   {link.label}
@@ -134,6 +136,7 @@ const year = new Date().getFullYear();
             <li><a href={withBase('/')}>Home</a></li>
             <li><a href={withBase('/projects/')}>Team Projects &amp; Track Record</a></li>
             <li><a href={withBase('/perspectives/')}>Perspectives</a></li>
+            <li><a href={withBase('/team/')}>Team</a></li>
             <li><a href={withBase('/funding/')}>Funding &amp; Grant Partnerships</a></li>
             <li><a href={withBase('/about/')}>About &amp; Governance</a></li>
           </ul>
@@ -149,7 +152,7 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="container footer-bottom">
-        <p>&copy; {year} {SITE.name}</p>
+        <p>&copy; {year} {SITE.legalName}</p>
         <p class="mono footer-build">STEM Research &amp; Engineering &middot; {SITE.domain}</p>
       </div>
     </footer>
@@ -213,11 +216,11 @@ const year = new Date().getFullYear();
   .site-nav {
     display: flex;
     align-items: center;
-    gap: 1.15rem;
+    gap: 1rem;
   }
 
   .nav-link {
-    font-size: 0.9rem;
+    font-size: 0.87rem;
     font-weight: 500;
     color: var(--text-secondary);
     transition: color 0.15s ease;
@@ -331,7 +334,7 @@ const year = new Date().getFullYear();
     font-size: 0.76rem;
   }
 
-  @media (max-width: 1040px) {
+  @media (max-width: 1120px) {
     .menu-toggle {
       display: flex;
     }
