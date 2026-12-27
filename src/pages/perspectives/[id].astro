@@ -54,7 +54,7 @@ const podcastUrl = podcast
 const authorProfile = TEAM_MEMBERS.find(
   (member) => member.name.toLowerCase() === author.toLowerCase(),
 );
-const authorProfileUrl = authorProfile ? withBase(`/team/#${authorProfile.slug}`) : null;
+const authorProfileUrl = authorProfile ? withBase(`/about/#${authorProfile.slug}`) : null;
 
 const formattedDate = date.toLocaleDateString('en-US', {
   year: 'numeric',

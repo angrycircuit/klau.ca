@@ -1,0 +1,303 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE, TEAM_MEMBERS } from '../data/site';
+import { withBase } from '../utils/url';
+
+const allPerspectives = (await getCollection('perspectives')).sort((a, b) => {
+  const dateDiff = b.data.date.getTime() - a.data.date.getTime();
+  return dateDiff !== 0 ? dateDiff : a.data.order - b.data.order;
+});
+
+const membersWithWork = TEAM_MEMBERS.map((member) => ({
+  ...member,
+  articles: member.perspectivesAuthor
+    ? allPerspectives.filter(
+        (entry) => entry.data.author.toLowerCase() === member.perspectivesAuthor!.toLowerCase(),
+      )
+    : [],
+}));
+---
+
+<div class="team-list">
+  {
+    membersWithWork.map((member) => (
+      <article id={member.slug} class="member-card">
+        <div class="member-media">
+          <img
+            class="member-avatar"
+            src={withBase(member.avatar)}
+            alt={`${member.name} avatar`}
+            width="220"
+            height="220"
+            loading="lazy"
+          />
+          {member.openToCollaborate && (
+            <span class="collab-badge mono">
+              <span class="collab-dot" aria-hidden="true" />
+              Open to Collaborate
+            </span>
+          )}
+        </div>
+
+        <div class="member-body">
+          <div class="member-head">
+            <div>
+              <h3 class="member-name">{member.name}</h3>
+              <p class="member-role mono">{member.role}</p>
+            </div>
+            <div class="member-actions">
+              {member.openToCollaborate && (
+                <a
+                  class="btn btn-accent member-btn"
+                  href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Collaboration Inquiry — ${member.name}`)}`}
+                >
+                  Contact for Collaboration
+                </a>
+              )}
+              <a class="btn btn-outline member-btn" href={withBase('/perspectives/')}>
+                Perspectives &rarr;
+              </a>
+            </div>
+          </div>
+
+          <p class="member-bio">{member.bio}</p>
+
+          <div class="member-tags">
+            {member.focus.map((item) => (
+              <span class="mono">{item}</span>
+            ))}
+          </div>
+
+          {member.articles.length > 0 && (
+            <div class="member-articles">
+              <h4 class="articles-heading mono">Published in Perspectives</h4>
+              <ul>
+                {member.articles.map((article) => (
+                  <li>
+                    <a href={withBase(`/perspectives/${article.id}/`)}>
+                      <span class="article-title">{article.data.title}</span>
+                      <span class="article-meta mono">
+                        {article.data.part && article.data.totalParts
+                          ? `Part ${article.data.part} of ${article.data.totalParts}`
+                          : article.data.readTime}
+                        &nbsp;&rarr;
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {member.articles.length === 0 && member.perspectivesAuthor && (
+            <div class="member-articles member-articles-empty">
+              <h4 class="articles-heading mono">Perspectives</h4>
+              <p class="empty-note">
+                Contributes opinion pieces and commentary to the{' '}
+                <a href={withBase('/perspectives/')}>Perspectives</a> section.
+              </p>
+            </div>
+          )}
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .team-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .member-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: start;
+    box-shadow: var(--shadow-sm);
+    scroll-margin-top: 96px;
+  }
+
+  .member-media {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .member-avatar {
+    width: 196px;
+    height: 196px;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+    background: var(--bg-ink);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .collab-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.71rem;
+    font-weight: 600;
+    color: var(--status-active-fg);
+    background: var(--status-active-bg);
+    padding: 0.26rem 0.68rem;
+    border-radius: 999px;
+  }
+
+  .collab-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .member-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    min-width: 0;
+  }
+
+  .member-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .member-name {
+    font-size: clamp(1.65rem, 2.8vw, 2.05rem);
+    line-height: 1.15;
+  }
+
+  .member-role {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin-top: 0.3rem;
+  }
+
+  .member-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .member-btn {
+    padding: 0.56rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .member-bio {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 66ch;
+  }
+
+  .member-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .member-tags span {
+    font-size: 0.73rem;
+    color: var(--text-secondary);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 0.24rem 0.6rem;
+    border-radius: 6px;
+  }
+
+  .member-articles {
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .articles-heading {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted);
+    margin-bottom: 0.7rem;
+  }
+
+  .member-articles ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .member-articles li a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .member-articles li a:hover {
+    border-color: var(--accent);
+    background: var(--bg-elevated);
+  }
+
+  .article-title {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  .article-meta {
+    font-size: 0.74rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .empty-note {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .empty-note a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 760px) {
+    .member-card {
+      grid-template-columns: 1fr;
+      padding: 1.5rem;
+      gap: 1.5rem;
+    }
+
+    .member-media {
+      align-items: flex-start;
+    }
+
+    .member-avatar {
+      width: 148px;
+      height: 148px;
+    }
+  }
+</style>

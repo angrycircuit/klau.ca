@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { SITE } from '../../data/site';
+import { SITE, RESEARCH_PILLARS } from '../../data/site';
 
 const projects = (await getCollection('projects')).sort(
   (a, b) => a.data.order - b.data.order,
@@ -12,17 +12,72 @@ const categories = Array.from(new Set(projects.map((p) => p.data.category)));
 ---
 
 <BaseLayout
-  title={`Team Projects & Track Record — ${SITE.name}`}
-  description={`Prior peer-reviewed papers, RF instrumentation, and precision mechatronics projects completed by members of the ${SITE.name} team.`}
+  title={`Research & Projects — ${SITE.name}`}
+  description={`Research areas of inquiry and prior peer-reviewed engineering and RF instrumentation projects completed by members of the ${SITE.name} team.`}
 >
   <section class="page-hero grid-surface">
     <div class="container">
-      <span class="eyebrow">Team Track Record &amp; Capabilities</span>
-      <h1 class="page-title">Prior Research &amp; Publications by Our Team</h1>
+      <span class="eyebrow">Research Program &amp; Track Record</span>
+      <h1 class="page-title">Research Areas &amp; Team Projects</h1>
       <p class="page-lead">
-        Selected peer-reviewed papers and engineering prototypes completed by members of the KLau
-        Research team across RF/SDR instrumentation, signal processing, and precision mechatronics.
+        Explore our interdisciplinary research pillars alongside prior peer-reviewed studies and
+        engineering prototypes completed by members of the {SITE.name} team.
       </p>
+
+      <div class="section-jump mono">
+        <a href="#areas">Areas of Inquiry &darr;</a>
+        <a href="#projects">Team Projects ({projects.length}) &darr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Areas of Inquiry -->
+  <section id="areas" class="section-tight areas-band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Areas of Inquiry</span>
+          <h2 class="section-title">Interdisciplinary research pillars</h2>
+          <p class="section-lead">
+            Our work bridges artificial intelligence, computing systems, RF and software-defined
+            radio instrumentation, healthcare technology, and precision mechatronics with AI
+            philosophy, AI sociology, and AI ethics.
+          </p>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        {
+          RESEARCH_PILLARS.map((pillar) => (
+            <article class="pillar-card">
+              <span class="pillar-code mono">{pillar.code}</span>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.summary}</p>
+              <div class="pillar-tags">
+                {pillar.tags.map((tag) => (
+                  <span class="mono">{tag}</span>
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Projects & Track Record -->
+  <section id="projects" class="section-tight">
+    <div class="container">
+      <div class="section-head projects-head">
+        <div>
+          <span class="eyebrow">Team Track Record &amp; Capabilities</span>
+          <h2 class="section-title">Prior Projects by Our Team</h2>
+          <p class="section-lead">
+            Selected technical projects and studies demonstrating our team's methodology,
+            experimental validation, and engineering capacity.
+          </p>
+        </div>
+      </div>
 
       <div class="attribution-banner" role="note">
         <strong class="mono">Attribution Notice:</strong> The works showcased below were conducted
@@ -47,11 +102,7 @@ const categories = Array.from(new Set(projects.map((p) => p.data.category)));
           })
         }
       </div>
-    </div>
-  </section>
 
-  <section class="section-tight">
-    <div class="container">
       <div class="projects-grid" id="projects-grid">
         {projects.map((project) => <ProjectCard project={project} />)}
       </div>
@@ -108,6 +159,89 @@ const categories = Array.from(new Set(projects.map((p) => p.data.category)));
     margin-bottom: 1.5rem;
   }
 
+  .section-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .section-jump a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--accent-strong);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .section-jump a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .areas-band {
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+    scroll-margin-top: 72px;
+  }
+
+  #projects {
+    scroll-margin-top: 72px;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  .pillar-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .pillar-code {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .pillar-card h3 {
+    font-size: 1.28rem;
+  }
+
+  .pillar-card p {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+  }
+
+  .pillar-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+
+  .pillar-tags span {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    background: var(--bg-subtle);
+    padding: 0.22rem 0.55rem;
+    border-radius: 4px;
+  }
+
+  .projects-head {
+    margin-bottom: 1.5rem;
+  }
+
   .attribution-banner {
     max-width: 78ch;
     background: var(--bg-elevated);
@@ -117,7 +251,7 @@ const categories = Array.from(new Set(projects.map((p) => p.data.category)));
     padding: 0.95rem 1.2rem;
     font-size: 0.9rem;
     color: var(--text-secondary);
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.5rem;
   }
 
   .attribution-banner strong {
@@ -131,6 +265,7 @@ const categories = Array.from(new Set(projects.map((p) => p.data.category)));
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
+    margin-bottom: 1.75rem;
   }
 
   .filter-pill {
@@ -170,6 +305,7 @@ const categories = Array.from(new Set(projects.map((p) => p.data.category)));
   }
 
   @media (max-width: 820px) {
+    .pillars-grid,
     .projects-grid {
       grid-template-columns: 1fr;
     }

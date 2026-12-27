@@ -14,13 +14,11 @@ export const SITE = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: 'Research', href: '/#research' },
-  { label: 'Team Projects', href: '/projects/' },
+  { label: 'Research', href: '/projects/' },
   { label: 'Perspectives', href: '/perspectives/' },
-  { label: 'Team', href: '/team/' },
-  { label: 'Funding & Grants', href: '/funding/' },
   { label: 'About', href: '/about/' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'Funding', href: '/funding/' },
+  { label: 'Contact', href: '/#contact', cta: true },
 ] as const;
 
 export interface TeamMember {

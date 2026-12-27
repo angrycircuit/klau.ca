@@ -79,26 +79,26 @@ const year = new Date().getFullYear();
           {
             NAV_LINKS.map((link) => {
               const resolvedHref = withBase(link.href);
+              const isCta = 'cta' in link && link.cta;
               const isActive =
                 link.href === '/projects/' && currentPath.includes('/projects')
                   ? true
                   : link.href === '/perspectives/' && currentPath.includes('/perspectives')
                     ? true
-                    : link.href === '/team/' && currentPath.includes('/team')
+                    : link.href === '/about/' &&
+                        (currentPath.includes('/about') || currentPath.includes('/team'))
                       ? true
-                      : link.href === '/funding/' && currentPath.includes('/funding')
-                        ? true
-                        : link.href === '/about/' && currentPath.includes('/about');
+                      : link.href === '/funding/' && currentPath.includes('/funding');
               return (
-                <a class:list={['nav-link', { active: isActive }]} href={resolvedHref}>
+                <a
+                  class:list={[isCta ? 'btn btn-primary nav-cta' : 'nav-link', { active: isActive }]}
+                  href={resolvedHref}
+                >
                   {link.label}
                 </a>
               );
             })
           }
-          <a class="btn btn-primary nav-cta" href={withBase('/funding/')}>
-            Partner &amp; Fund
-          </a>
         </nav>
       </div>
     </header>
@@ -134,11 +134,10 @@ const year = new Date().getFullYear();
           <h3 class="footer-heading mono">Organization</h3>
           <ul>
             <li><a href={withBase('/')}>Home</a></li>
-            <li><a href={withBase('/projects/')}>Team Projects &amp; Track Record</a></li>
+            <li><a href={withBase('/projects/')}>Research &amp; Projects</a></li>
             <li><a href={withBase('/perspectives/')}>Perspectives</a></li>
-            <li><a href={withBase('/team/')}>Team</a></li>
-            <li><a href={withBase('/funding/')}>Funding &amp; Grant Partnerships</a></li>
-            <li><a href={withBase('/about/')}>About &amp; Governance</a></li>
+            <li><a href={withBase('/about/')}>About &amp; Team</a></li>
+            <li><a href={withBase('/funding/')}>Funding &amp; Grants</a></li>
           </ul>
         </div>
 
@@ -216,11 +215,11 @@ const year = new Date().getFullYear();
   .site-nav {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 1.5rem;
   }
 
   .nav-link {
-    font-size: 0.87rem;
+    font-size: 0.92rem;
     font-weight: 500;
     color: var(--text-secondary);
     transition: color 0.15s ease;
@@ -334,7 +333,7 @@ const year = new Date().getFullYear();
     font-size: 0.76rem;
   }
 
-  @media (max-width: 1120px) {
+  @media (max-width: 820px) {
     .menu-toggle {
       display: flex;
     }
